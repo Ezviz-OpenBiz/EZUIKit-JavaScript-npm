@@ -53,6 +53,15 @@
   </style>
 </head>
 <body>
+  <div class="multi-settings">
+    <label>URL 1: <input id="url1" style="width: 350px" value="ezopen://open.ys7.com/BC7900686/1.hd.live" /></label>
+    <label>URL 2: <input id="url2" style="width: 350px" value="ezopen://open.ys7.com/BC7900686/1.hd.live" /></label>
+    <label>URL 3: <input id="url3" style="width: 350px" value="ezopen://open.ys7.com/BC7900686/1.hd.live" /></label>
+    <label>accessToken: <input id="accessToken" style="width: 350px" value="YOUR_ACCESS_TOKEN" /></label>
+    <label>staticPath: <input id="staticPath" style="width: 350px" value="/ezuikit_static" /></label>
+    <label>domain: <input id="domain" style="width: 350px" value="https://open.ys7.com" /></label>
+    <button id="init">初始化</button>
+  </div>
   <div class="multi-container">
     <div class="main-container">
       <div id="main"></div>
@@ -76,21 +85,26 @@
       let players = []
       let mainPlayer = null
       let cover = document.createElement('img')
+      let sharedConfig = {
+        staticPath: "/ezuikit_static",
+        domain: "https://open.ys7.com",
+        accessToken: "YOUR_ACCESS_TOKEN",
+      }
       let arr = [
         {
           url: "ezopen://open.ys7.com/BC7900686/1.hd.live",
           id: "right1",
-          accessToken: "YOUR_ACCESS_TOKEN"
+          accessToken: sharedConfig.accessToken
         },
         {
           url: "ezopen://open.ys7.com/BC7900686/1.hd.live",
           id: "right2",
-          accessToken: "YOUR_ACCESS_TOKEN"
+          accessToken: sharedConfig.accessToken
         },
         {
           url: "ezopen://open.ys7.com/BC7900686/1.hd.live",
           id: "right3",
-          accessToken: "YOUR_ACCESS_TOKEN"
+          accessToken: sharedConfig.accessToken
         },
       ]
       let selectedIndex = 0
@@ -111,7 +125,7 @@
               // https://open.ys7.com/help/1772?h=domain
               // domain默认是 https://open.ys7.com, 如果是私有化部署或海外的环境，请配置对应的domain
               // The default domain is https://open.ys7.com If it is a private deployment or overseas (outside of China) environment, please configure the corresponding domain
-              domain: "https://open.ys7.com",
+              domain: sharedConfig.domain,
             },
             // 日志打印设置
             loggerOptions: {
@@ -129,7 +143,7 @@
              * 默认值 1
              */
             streamInfoCBType: 1,
-            staticPath: "/ezuikit_static", // 如果想使用本地静态资源，请复制根目录下ezuikit_static 到当前目录下， 然后设置该值
+            staticPath: sharedConfig.staticPath || undefined,
             // v8.1.10
             // 自定义清晰度 默认 null, 如果有值 sdk 内部不在进行获取, null 默认使用接口获取的清晰度列表, videoLevelList.length === 0 不展示清晰度控件 sdk 内部不在进行获取, videoLevelList.length > 0 展示控件 sdk 内部不在进行获取
             // videoLevelList: [
@@ -139,27 +153,41 @@
         })
       }
 
-      for (let i = 0; i < arr.length; i++) {
-        if (selectedIndex === i) {
-          players.push(null)
-          continue
+      function init() {
+        players.forEach((player) => player?.destroy())
+        players = []
+        mainPlayer?.destroy()
+        mainPlayer = null
+        if (cover.parentNode) cover.parentNode.removeChild(cover)
+        selectedIndex = 0
+        Array.from(document.querySelectorAll(".sub-container")).forEach((element, index) => {
+          element.classList.toggle("selected", index === selectedIndex)
+        })
+
+        sharedConfig = {
+          accessToken: document.getElementById("accessToken").value.trim(),
+          staticPath: document.getElementById("staticPath").value.trim(),
+          domain: document.getElementById("domain").value.trim() || "https://open.ys7.com",
         }
-        players.push(createPlayer(arr[i]))
+        arr.forEach((item, index) => {
+          item.url = document.getElementById(`url${index + 1}`).value.trim()
+          item.accessToken = sharedConfig.accessToken
+        })
+
+        for (let i = 0; i < arr.length; i++) {
+          players.push(i === selectedIndex ? null : createPlayer(arr[i]))
+        }
+        mainPlayer = createPlayer({ ...arr[selectedIndex], id: "main" })
+        mainPlayer.on(EZUIKit.EZUIKitPlayer.EVENTS.firstFrameDisplay, () => {
+          setTimeout(() => {
+            mainPlayer.capturePicture().then(res => {
+              const container = Array.from(document.querySelectorAll(".sub-container"))[selectedIndex]
+              if (!cover.parentNode) container.appendChild(cover)
+              cover.src = res.data.base64
+            })
+          }, 10)
+        })
       }
-
-      mainPlayer = createPlayer({
-        ...arr[selectedIndex],
-        id: "main"
-      })
-
-      mainPlayer.on(EZUIKit.EZUIKitPlayer.EVENTS.firstFrameDisplay, () => {
-        setTimeout(() => {
-          mainPlayer.capturePicture().then(res => {
-            Array.from(document.querySelectorAll(".sub-container"))[selectedIndex].appendChild(cover)
-            cover.src = res.data.base64
-          })
-        }, 10)
-      })
 
       function setSelectedIndex(index) {
         const listEle = Array.from(document.querySelectorAll(".sub-container"))
@@ -202,6 +230,8 @@
         ele.addEventListener("click", (e) => {
           setSelectedIndex(i)
         })
+        document.getElementById("init").addEventListener("click", init)
+        init()
       })
     })();
   </script>

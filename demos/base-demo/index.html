@@ -45,6 +45,13 @@
           value="./ezuikit_static"
           style="width: 400px"
         />
+        <input
+          type="text"
+          id="domain"
+          placeholder="请输入 domain"
+          value="https://open.ys7.com"
+          style="width: 400px"
+        />
       </div>
       <div>
         <button class="init">出初始化(init)</button>
@@ -84,6 +91,7 @@
             .getElementById("accessToken")
             .value.trim();
           const staticPath = document.getElementById("staticPath").value.trim();
+          const domain = document.getElementById("domain").value.trim();
 
           if (player) {
             destroy();
@@ -111,7 +119,7 @@
               // https://open.ys7.com/help/1772?h=domain
               // domain默认是 https://open.ys7.com, 如果是私有化部署或海外的环境，请配置对应的domain
               // The default domain is https://open.ys7.com If it is a private deployment or overseas (outside of China) environment, please configure the corresponding domain
-              domain: "https://open.ys7.com",
+              domain: domain || "https://open.ys7.com",
             },
             // 日志打印设置
             loggerOptions: {

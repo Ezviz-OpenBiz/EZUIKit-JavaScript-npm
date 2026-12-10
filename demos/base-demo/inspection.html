@@ -57,6 +57,9 @@
 <body>
     <div class="demo-wrap">
         <div class="btns" style="border: 2px solid #aaaaaa;padding: 10px;">
+            <label>accessToken: <input id="accessToken" value="YOUR_ACCESS_TOKEN" /></label>
+            <label>staticPath: <input id="staticPath" value="./ezuikit_static" /></label>
+            <label>domain: <input id="domain" value="https://open.ys7.com" /></label>
             <span>每页窗口数：</span>
             <select id="pageSize">
                 <option value="1">1</option>
@@ -220,7 +223,16 @@
             const $DOM = document.createElement('div');
             $DOM.id = 'device-item-' + index;
             $DOM.className = 'device-item';
-            $DOM.innerHTML = item.url;
+            const urlInput = document.createElement('input');
+            urlInput.type = 'text';
+            urlInput.value = item.url;
+            urlInput.style.width = '100%';
+            urlInput.setAttribute('aria-label', `设备 ${index + 1} 播放地址`);
+            urlInput.addEventListener('click', (event) => event.stopPropagation());
+            urlInput.addEventListener('change', () => {
+                item.url = urlInput.value.trim();
+            });
+            $DOM.appendChild(urlInput);
             $DOM.addEventListener('click', () => {
                 console.log(item);
                 if (inspect) {
@@ -233,6 +245,14 @@
         // 初始化播放器
         document.getElementById('init').addEventListener('click', () => {
             if (!isInited) {
+                const accessToken = document.getElementById('accessToken').value.trim();
+                const staticPath = document.getElementById('staticPath').value.trim();
+                const domain = document.getElementById('domain').value.trim() || "https://open.ys7.com";
+                deviceList.forEach((item) => {
+                    item.accessToken = accessToken;
+                    item.staticPath = staticPath || undefined;
+                    item.env = { domain };
+                });
                 inspect = new EZUIKit.EZUIKitInspectionUI(document.getElementById('player'), {
                     pageSize,
                     autoPlay: true,

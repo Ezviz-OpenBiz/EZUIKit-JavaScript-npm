@@ -10,6 +10,7 @@
           <div style="display: flex;">width: <input placeholder="width" :value="width" style="width: 450px;" @input="event => width = event.target.value"/></div>
           <div style="display: flex;">height: <input placeholder="height" :value="height" style="width: 450px;" @input="event => height = event.target.value"/></div>
           <div style="display: flex;">staticPath: <input placeholder="staticPath" :value="staticPath" style="width: 450px;" @input="event => staticPath = event.target.value"/></div>
+          <div style="display: flex;">domain: <input placeholder="domain" :value="domain" style="width: 450px;" @input="event => domain = event.target.value"/></div>
         </div>
       </div>
     </div>
@@ -48,6 +49,7 @@ export default {
       width: "100%",
       height: 400,
       staticPath: "",
+      domain: "https://open.ys7.com",
     };
   },
   mounted() {
@@ -91,7 +93,7 @@ export default {
           // https://open.ys7.com/help/1772?h=domain
           // domain默认是 https://open.ys7.com, 如果是私有化部署或海外的环境，请配置对应的domain
           // The default domain is https://open.ys7.com If it is a private deployment or overseas (outside of China) environment, please configure the corresponding domain
-          domain: "https://open.ys7.com",
+          domain: this.domain || "https://open.ys7.com",
         },
         // staticPath:"https://openstatic.ys7.com/ezuikit_js/v8.1.9/ezuikit_static",
         // 日志打印设置

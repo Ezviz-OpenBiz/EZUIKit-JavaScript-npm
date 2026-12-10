@@ -23,6 +23,10 @@
       <div>
         <div id="video-container"></div>
       </div>
+      <div> url: <input id="url" style="width: 500px" value="ezopen://open.ys7.com/BC7799091/1.hd.live" /></div>
+      <div> accessToken: <input id="accessToken" style="width: 500px" value="YOUR_ACCESS_TOKEN" /></div>
+      <div> staticPath: <input id="staticPath" style="width: 500px" value="./ezuikit_static" /></div>
+      <div> domain: <input id="domain" style="width: 500px" value="https://open.ys7.com" /></div>
       <div>
         <button class="init">出初始化(init)</button>
         <button class="play">play</button>
@@ -59,11 +63,14 @@
           //   .then(response => response.json())
           //   .then(res => {
           //     var accessToken = res.data.accessToken;
+          const url = document.getElementById("url").value.trim();
+          const accessToken = document.getElementById("accessToken").value.trim();
+          const staticPath = document.getElementById("staticPath").value.trim();
+          const domain = document.getElementById("domain").value.trim();
           player = new EZUIKit.EZUIKitPlayer({
             id: "video-container", // 视频容器ID
-            accessToken:
-              "YOUR_ACCESS_TOKEN",
-            url: "ezopen://open.ys7.com/BC7799091/1.hd.live",
+            accessToken,
+            url,
             template: "pcLive", // simple: 极简版; pcLive: 预览; pcRec: 回放; security: 安防版; voice: 语音版;
             // width: 600, // 8.2.0 版本开始支持 style 里面宽的值(如 "100%" 或 '100vw' 或 "600px" 或 600 或 "1em" 等等)
             height: 400,
@@ -77,7 +84,7 @@
               // https://open.ys7.com/help/1772?h=domain
               // domain默认是 https://open.ys7.com, 如果是私有化部署或海外的环境，请配置对应的domain
               // The default domain is https://open.ys7.com If it is a private deployment or overseas (outside of China) environment, please configure the corresponding domain
-              domain: "https://open.ys7.com",
+              domain: domain || "https://open.ys7.com",
             },
             // 日志打印设置
             loggerOptions: {
@@ -95,7 +102,7 @@
              * 默认值 1
              */
             streamInfoCBType: 1,
-            // staticPath: "/ezuikit_static", // 如果想使用本地静态资源，请复制根目录下ezuikit_static 到当前目录下， 然后设置该值
+            staticPath: staticPath || undefined,
             // v8.1.10
             // 自定义清晰度 默认 null, 如果有值 sdk 内部不在进行获取, null 默认使用接口获取的清晰度列表, videoLevelList.length === 0 不展示清晰度控件 sdk 内部不在进行获取, videoLevelList.length > 0 展示控件 sdk 内部不在进行获取
             // videoLevelList: [

@@ -11,6 +11,7 @@ const Player = () => {
   const accessTokenRef = useRef();
   /** @type {React.MutableRefObject<HTMLInputElement>} */
   const staticPathRef = useRef();
+  const domainRef = useRef();
 
   // 组件卸载时销毁播放器，避免内存泄漏
   useEffect(
@@ -51,7 +52,7 @@ const Player = () => {
           // https://open.ys7.com/help/1772?h=domain
           // domain默认是 https://open.ys7.com, 如果是私有化部署或海外的环境，请配置对应的domain
           // The default domain is https://open.ys7.com If it is a private deployment or overseas (outside of China) environment, please configure the corresponding domain
-          domain: "https://open.ys7.com",
+          domain: domainRef.current.value.trim() || "https://open.ys7.com",
         },
         // 日志打印设置
         loggerOptions: {
@@ -213,6 +214,15 @@ const Player = () => {
           ref={staticPathRef}
           style={{ width: 500 }}
           defaultValue=""
+        />
+      </div>
+      <div>
+        domain:
+        <input
+          type="text"
+          ref={domainRef}
+          style={{ width: 500 }}
+          defaultValue="https://open.ys7.com"
         />
       </div>
       <div>

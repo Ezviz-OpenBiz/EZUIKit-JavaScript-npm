@@ -3,6 +3,12 @@
     <div>
       <div id="video-container" style="width: 100%;height: 300px"></div>
     </div>
+    <div style="margin-bottom: 12px">
+      <label style="display: block; margin-bottom: 8px">url: <input v-model="url" type="text" style="width: 100%" /></label>
+      <label style="display: block; margin-bottom: 8px">accessToken: <input v-model="accessToken" type="text" style="width: 100%" /></label>
+      <label style="display: block; margin-bottom: 8px">staticPath: <input v-model="staticPath" type="text" style="width: 100%" /></label>
+      <label style="display: block">domain: <input v-model="domain" type="text" style="width: 100%" /></label>
+    </div>
     <div>
       <button v-on:click="init">init</button>
       <button v-on:click="stop">stop</button>
@@ -30,6 +36,14 @@ export default {
   props: {
     msg: String,
   },
+  data() {
+    return {
+      url: "ezopen://open.ys7.com/BC7799091/1.hd.live",
+      accessToken: "YOUR_ACCESS_TOKEN",
+      staticPath: "",
+      domain: "https://open.ys7.com",
+    };
+  },
   mounted() {
     console.group("mounted 组件挂载完毕状态===============》");
   },
@@ -51,9 +65,8 @@ export default {
 
       player = new EZUIKitPlayer({
         id: "video-container", // 视频容器ID
-        accessToken:
-          "YOUR_ACCESS_TOKEN",
-        url: "ezopen://open.ys7.com/BC7799091/1.hd.live",
+        accessToken: this.accessToken,
+        url: this.url,
         // simple: 极简版; pcLive: pc直播; pcRec: pc回放; mobileLive: 移动端直播; mobileRec: 移动端回放;security: 安防版; voice: 语音版;
         template: "mobileLive",
         plugin: ["talk"], // 加载插件，talk-对讲
@@ -69,14 +82,14 @@ export default {
         },
         // quality: 1, //
         // language: "en", // zh | en
-        // staticPath: "/ezuikit_static", // 如果想使用本地静态资源，请复制根目录下ezuikit_static 到当前目录下， 然后设置该值
+        staticPath: this.staticPath || undefined,
         // isCloudRecord: true, // 如果是云录制的播放 需要这个值，是必须的, 8.2.0 开始 默认支持
         scaleMode: 1, // 默认 0 完全填充窗口，会有拉伸 1: 等比适配 2: 等比完全填充窗口, 超出隐藏 @sine 8.2.0
         env: {
           // https://open.ys7.com/help/1772?h=domain
           // domain默认是 https://open.ys7.com, 如果是私有化部署或海外的环境，请配置对应的domain
           // The default domain is https://open.ys7.com If it is a private deployment or overseas (outside of China) environment, please configure the corresponding domain
-          domain: "https://open.ys7.com",
+          domain: this.domain || "https://open.ys7.com",
         },
         // staticPath:"https://openstatic.ys7.com/ezuikit_js/v8.1.9/ezuikit_static",
         // 日志打印设置

@@ -4,6 +4,7 @@
 	} from "ezuikit-js";
 	import {
 		onMounted,
+		ref,
 		onBeforeUnmount
 	} from "vue";
 
@@ -25,6 +26,10 @@
 	}
 
 	let player: IPlayer;
+	const url = ref("ezopen://open.ys7.com/BC7799091/1.hd.live");
+	const accessToken = ref("YOUR_ACCESS_TOKEN");
+	const staticPath = ref("");
+	const domain = ref("https://open.ys7.com");
 
 	const play = () => {
 		const playPromise = player.play();
@@ -149,8 +154,8 @@
 		//     var accessToken = res.data.accessToken;
 		player = new EZUIKitPlayer({
 			id: "video-container", // 视频容器ID
-			accessToken: "YOUR_ACCESS_TOKEN",
-			url: "ezopen://open.ys7.com/BC7799091/1.hd.live",
+			accessToken: accessToken.value,
+			url: url.value,
 			// simple: 极简版; pcLive: pc直播; pcRec: pc回放; mobileLive: 移动端直播; mobileRec: 移动端回放;security: 安防版; voice: 语音版;
 			template: "mobileLive",
 			plugin: ["talk"], // 加载插件，talk-对讲
@@ -162,14 +167,14 @@
 			handleError: (err: any) => {
 				console.error("handleError", err);
 			},
-			// staticPath: "/ezuikit_static", // 如果想使用本地静态资源，请复制根目录下ezuikit_static 到当前目录下， 然后设置该值
+			staticPath: staticPath.value || undefined,
 			// isCloudRecord: true, // 如果是云录制的播放 需要这个值，是必须的, 8.2.0 开始 默认支持
         	scaleMode: 1, // 默认 0 完全填充窗口，会有拉伸 1: 等比适配 2: 等比完全填充窗口, 超出隐藏 @sine 8.2.0
 			env: {
 				// https://open.ys7.com/help/1772?h=domain
 				// domain默认是 https://open.ys7.com, 如果是私有化部署或海外的环境，请配置对应的domain
 				// The default domain is https://open.ys7.com If it is a private deployment or overseas (outside of China) environment, please configure the corresponding domain
-				domain: "https://open.ys7.com",
+				domain: domain.value || "https://open.ys7.com",
 			},
 			// staticPath: "https://openstatic.ys7.com/ezuikit_js/v8.1.9/ezuikit_static",
 			// 日志打印设置
@@ -276,7 +281,25 @@
 			<div id="video-container" style="width: 100%;height: 300px"></div>
 		</div>
 		<div>
+			<label style="display: block; margin-bottom: 8px">
+				url:
+				<input v-model="url" type="text" placeholder="请输入播放地址" style="width: 100%" />
+			</label>
+			<label style="display: block; margin-bottom: 8px">
+				accessToken:
+				<input v-model="accessToken" type="text" placeholder="请输入 accessToken" style="width: 100%" />
+			</label>
+			<label style="display: block; margin-bottom: 8px">
+				staticPath:
+				<input v-model="staticPath" type="text" placeholder="可选，本地静态资源路径" style="width: 100%" />
+			</label>
+			<label style="display: block; margin-bottom: 8px">
+				domain:
+				<input v-model="domain" type="text" placeholder="请输入 domain" style="width: 100%" />
+			</label>
 			<button @click="init">init</button>
+		</div>
+		<div>
 			<button @click="stop">stop</button>
 			<button @click="play">play</button>
 			<button @click="openSound">openSound</button>

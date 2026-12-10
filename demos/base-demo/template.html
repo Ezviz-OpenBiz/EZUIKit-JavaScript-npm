@@ -25,6 +25,9 @@
       <div>
         staticPath <input id="staticPath" style="width: 500px;" value="./ezuikit_static" />
       </div>
+      <div>
+        domain <input id="domain" style="width: 500px;" value="https://open.ys7.com" />
+      </div>
     </div>
     <div>
       <button onClick="init()">初始化</button>
@@ -63,6 +66,7 @@
       const accessToken = (document.getElementById('accessToken').value).trim();
       const template = (document.getElementById('template').value).trim();
       const staticPath = (document.getElementById('staticPath').value).trim();
+      const domain = (document.getElementById('domain').value).trim();
       destroy()
       player = new EZUIKit.EZUIKitPlayer({
         id: 'video-container', // 视频容器ID
@@ -77,7 +81,7 @@
           // https://open.ys7.com/help/1772?h=domain
           // domain默认是 https://open.ys7.com, 如果是私有化部署或海外的环境，请配置对应的domain
           // The default domain is https://open.ys7.com If it is a private deployment or overseas (outside of China) environment, please configure the corresponding domain
-          domain: "https://open.ys7.com"
+          domain: domain || "https://open.ys7.com"
         }
       });
     }

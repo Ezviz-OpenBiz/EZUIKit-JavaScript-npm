@@ -42,6 +42,13 @@
     </style>
   </head>
   <body>
+    <div style="position: fixed; top: 8px; left: 8px; z-index: 1; background: #fff; padding: 8px;">
+      <div>url: <input id="url" autocomplete="off" /></div>
+      <div>accessToken: <input id="accessToken" type="password" autocomplete="off" /></div>
+      <div>staticPath: <input id="staticPath" value="./ezuikit_static" /></div>
+      <div>domain: <input id="domain" value="https://open.ys7.com" /></div>
+      <button id="init">初始化</button>
+    </div>
     <div id="player"></div>
     <script>
       /**
@@ -77,14 +84,24 @@
         });
       }
 
-      fetchShareConfig().then(function (config) {
+      var player = null;
+
+      function init() {
+        if (player) {
+          player.destroy();
+          player = null;
+        }
+        fetchShareConfig().then(function (config) {
         var isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || document.documentElement.clientWidth <= 820;
 
-        var player = new EZUIKit.EZUIKitPlayer({
+        player = new EZUIKit.EZUIKitPlayer({
           id: 'player',
-          url: config.url,
-          accessToken: config.accessToken,
-          staticPath: './ezuikit_static',
+          url: document.getElementById('url').value.trim() || config.url,
+          accessToken: document.getElementById('accessToken').value.trim() || config.accessToken,
+          staticPath: document.getElementById('staticPath').value.trim() || './ezuikit_static',
+          env: {
+            domain: document.getElementById('domain').value.trim() || 'https://open.ys7.com',
+          },
 
           // 播放区间 —— 限制回放只能在该时间范围内播放
           playbackRange: config.playbackRange,
@@ -131,14 +148,17 @@
           console.log('播放区间结束', data.reason, data.range);
         });
 
-        // 页面卸载前销毁播放器，避免内存泄漏
-        window.addEventListener('beforeunload', function () {
-          if (player) {
-            player.destroy();
-            player = null;
-          }
         });
+      }
+
+      document.getElementById('init').addEventListener('click', init);
+      window.addEventListener('beforeunload', function () {
+        if (player) {
+          player.destroy();
+          player = null;
+        }
       });
+      init();
     </script>
   </body>
 </html>

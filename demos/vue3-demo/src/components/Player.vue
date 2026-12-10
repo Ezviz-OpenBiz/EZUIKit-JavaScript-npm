@@ -25,6 +25,7 @@ const accessToken = ref(
 );
 const url = ref("ezopen://open.ys7.com/BC7799091/1.hd.live");
 const staticPath = ref("");
+const domain = ref("https://open.ys7.com");
 
 const play = () => {
   if (player) player.play()
@@ -127,7 +128,7 @@ const init = () => {
       // https://open.ys7.com/help/1772?h=domain
       // domain默认是 https://open.ys7.com, 如果是私有化部署或海外的环境，请配置对应的domain
       // The default domain is https://open.ys7.com If it is a private deployment or overseas (outside of China) environment, please configure the corresponding domain
-      domain: "https://open.ys7.com",
+      domain: domain.value || "https://open.ys7.com",
     },
     // 日志打印设置
     loggerOptions: {
@@ -247,6 +248,15 @@ onBeforeUnmount(() => {
           v-model="staticPath"
           type="text"
           placeholder="请输入 staticPath"
+          style="width: 100%"
+        />
+      </label>
+      <label style="display: flex; margin-bottom: 8px">
+        domain:
+        <input
+          v-model="domain"
+          type="text"
+          placeholder="请输入 domain"
           style="width: 100%"
         />
       </label>

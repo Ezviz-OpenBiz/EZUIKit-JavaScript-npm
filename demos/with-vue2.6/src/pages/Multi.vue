@@ -1,5 +1,15 @@
 <template>
   <div class="page">
+    <div class="player-settings">
+      <label v-for="(item, index) in list" :key="item.id">
+        URL {{ index + 1 }}
+        <input v-model="item.url" @click.stop />
+      </label>
+      <label>accessToken <input v-model="accessToken" @click.stop /></label>
+      <label>staticPath <input v-model="staticPath" @click.stop /></label>
+      <label>domain <input v-model="domain" @click.stop /></label>
+      <button @click="initPlayers">初始化</button>
+    </div>
     <div class="multi-container">
       <div class="main-container">
         <div id="main"></div>
@@ -62,21 +72,32 @@ export default {
       ],
       selectedIndex: 0,
       cover: "",
+      accessToken: "YOUR_ACCESS_TOKEN",
+      staticPath: "",
+      domain: "https://open.ys7.com",
     };
   },
   mounted() {
-    console.log(this.list);
-    for (let i = 0; i < this.list.length; i++) {
-      if (this.selectedIndex === i) {
-        this.players.push(null);
-        continue;
-      }
-      this.players.push(this.createPlayer(this.list[i]));
-    }
-
-    this.createMainPlayer(this.selectedIndex);
+    this.initPlayers();
   },
   methods: {
+    initPlayers() {
+      this.players.forEach((player) => player && player.destroy());
+      if (this.mainPlayer) this.mainPlayer.destroy();
+      this.players = [];
+      this.mainPlayer = null;
+      this.cover = "";
+      this.selectedIndex = 0;
+      this.list.forEach((item, index) => {
+        item.accessToken = this.accessToken;
+        if (index === this.selectedIndex) {
+          this.players.push(null);
+        } else {
+          this.players.push(this.createPlayer(item));
+        }
+      });
+      this.createMainPlayer(this.selectedIndex);
+    },
     createPlayer(options) {
       return new EZUIKitPlayer({
         ...options,
@@ -87,12 +108,12 @@ export default {
           console.error("handleError", error);
         },
         // language: "en", // zh | en
-        // staticPath: "/ezuikit_static", // 如果想使用本地静态资源，请复制根目录下ezuikit_static 到当前目录下， 然后设置该值
+        staticPath: this.staticPath || undefined,
         env: {
           // https://open.ys7.com/help/1772?h=domain
           // domain默认是 https://open.ys7.com, 如果是私有化部署或海外的环境，请配置对应的domain
           // The default domain is https://open.ys7.com If it is a private deployment or overseas (outside of China) environment, please configure the corresponding domain
-          domain: "https://open.ys7.com",
+          domain: this.domain || "https://open.ys7.com",
         },
         dpr: 2,
         // staticPath:"https://openstatic.ys7.com/ezuikit_js/v8.1.9/ezuikit_static",

@@ -13,7 +13,12 @@
     <h2>视频模式使用示例：</h2>
     <div id="video-container" style="height:400px;">
     </div>
+    <div>url: <input id="url" style="width: 500px;" value="ezopen://open.ys7.com/BC7900686/1.live" /></div>
+    <div>accessToken: <input id="accessToken" style="width: 500px;" value="YOUR_ACCESS_TOKEN" /></div>
+    <div>staticPath: <input id="staticPath" style="width: 500px;" value="/ezuikit_static" /></div>
+    <div>domain: <input id="domain" style="width: 500px;" value="https://open.ys7.com" /></div>
     <div>
+      <button onClick="init()">初始化</button>
       <button onClick="play()">play</button>
       <button onClick="stop()">stop</button>
       <button onClick="getOSDTime()">getOSDTime</button>
@@ -35,11 +40,16 @@
     //   .then(response => response.json())
     //   .then(res => {
     //     var accessToken = res.data.accessToken;
-        var accessToken = "YOUR_ACCESS_TOKEN";
+        function init() {
+        if (player) destroy();
+        var accessToken = document.getElementById("accessToken").value.trim();
+        var url = document.getElementById("url").value.trim();
+        var staticPath = document.getElementById("staticPath").value.trim();
+        var domain = document.getElementById("domain").value.trim();
         player = new EZUIKit.EZUIKitPlayer({
           id: 'video-container', // 视频容器ID
           accessToken: accessToken,
-          url: 'ezopen://open.ys7.com/BC7900686/1.live',
+          url: url,
           template: 'pcLive', //  simple: 极简版; pcLive: 预览; pcRec: 回放; security: 安防版; voice: 语音版; 
           // width: 600,
           // height: 400,
@@ -48,10 +58,11 @@
             // https://open.ys7.com/help/1772?h=domain
             // domain默认是 https://open.ys7.com, 如果是私有化部署或海外的环境，请配置对应的domain
             // The default domain is https://open.ys7.com If it is a private deployment or overseas (outside of China) environment, please configure the corresponding domain
-            domain: "https://open.ys7.com"
+            domain: domain || "https://open.ys7.com"
           },
-          staticPath: "/ezuikit_static", // 如果想使用本地静态资源，请复制根目录下ezuikit_static 到当前目录下， 然后设置该值
+          staticPath: staticPath || undefined,
         });
+        }
       // });
     function fullscreen() {
       var playPromise = player.fullscreen();
@@ -120,6 +131,7 @@
         player = null;
       }
     }
+    init();
     // 页面卸载前销毁播放器
     window.addEventListener("beforeunload", destroy);
   </script>

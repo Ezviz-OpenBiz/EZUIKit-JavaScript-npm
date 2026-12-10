@@ -31,6 +31,15 @@
           style="width: 100%"
         />
       </label>
+      <label style="display: block; margin-top: 8px">
+        domain:
+        <input
+          v-model="domain"
+          type="text"
+          placeholder="请输入 domain"
+          style="width: 100%"
+        />
+      </label>
     </div>
     <div>
       <button v-on:click="init">init</button>
@@ -65,6 +74,7 @@ export default {
         "YOUR_ACCESS_TOKEN",
       url: "ezopen://open.ys7.com/BC7799091/1.hd.live",
       staticPath: "", //"./ezuikit_static" // 可选，本地静态资源路径，如果不设置默认使用线上资源,
+      domain: "https://open.ys7.com",
     };
   },
   mounted() {
@@ -108,7 +118,7 @@ export default {
           // https://open.ys7.com/help/1772?h=domain
           // domain默认是 https://open.ys7.com, 如果是私有化部署或海外的环境，请配置对应的domain
           // The default domain is https://open.ys7.com If it is a private deployment or overseas (outside of China) environment, please configure the corresponding domain
-          domain: "https://open.ys7.com",
+          domain: this.domain || "https://open.ys7.com",
         },
         // staticPath:"https://openstatic.ys7.com/ezuikit_js/v8.1.9/ezuikit_static",
         // 日志打印设置

@@ -23,7 +23,10 @@ class App extends React.Component {
                     url: 'ezopen://open.ys7.com/BC7799091/1.live',
                     template: 'pcLive'
                 }
-            ]
+            ],
+            accessToken: 'YOUR_ACCESS_TOKEN',
+            staticPath: './ezuikit_static',
+            domain: 'https://open.ys7.com',
         }
     }
     componentDidMount() {
@@ -35,7 +38,13 @@ class App extends React.Component {
             this.inspection.destroy();
             this.inspection = null;
         }
-        this.inspection = new EZUIKit.EZUIKitInspectionUI(this.playerRef.current, { list: this.state.deviceList, pageSize: 2 })
+        const list = this.state.deviceList.map((device) => ({
+            ...device,
+            accessToken: this.state.accessToken,
+            staticPath: this.state.staticPath || undefined,
+            env: { domain: this.state.domain || 'https://open.ys7.com' },
+        }));
+        this.inspection = new EZUIKit.EZUIKitInspectionUI(this.playerRef.current, { list, pageSize: 2 })
     };
 
     componentWillUnmount() {
@@ -54,6 +63,22 @@ class App extends React.Component {
                     <div id="player" ref={this.playerRef}></div>
                 </div>
                 <div>
+                    {this.state.deviceList.map((device, index) => (
+                        <label key={index}>
+                            URL {index + 1}
+                            <input
+                                value={device.url}
+                                onChange={(event) => {
+                                    const deviceList = this.state.deviceList.slice();
+                                    deviceList[index] = { ...deviceList[index], url: event.target.value };
+                                    this.setState({ deviceList });
+                                }}
+                            />
+                        </label>
+                    ))}
+                    <label>accessToken <input type="password" value={this.state.accessToken} onChange={(event) => this.setState({ accessToken: event.target.value })} /></label>
+                    <label>staticPath <input value={this.state.staticPath} onChange={(event) => this.setState({ staticPath: event.target.value })} /></label>
+                    <label>domain <input value={this.state.domain} onChange={(event) => this.setState({ domain: event.target.value })} /></label>
                     <button onClick={this.init}>init</button>
                 </div>
             </div>

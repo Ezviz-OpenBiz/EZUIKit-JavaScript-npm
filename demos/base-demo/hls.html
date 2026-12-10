@@ -39,6 +39,20 @@
           value="./ezuikit_static"
           style="width: 400px"
         />
+        <input
+          type="text"
+          id="accessToken"
+          placeholder="请输入 accessToken"
+          value=""
+          style="width: 400px"
+        />
+        <input
+          type="text"
+          id="domain"
+          placeholder="请输入 domain"
+          value="https://open.ys7.com"
+          style="width: 400px"
+        />
       </div>
       <div>
         <button class="init">出初始化(init)</button>
@@ -70,6 +84,8 @@
 
           const url = (document.getElementById("url").value).trim();
           const staticPath = (document.getElementById("staticPath").value).trim();
+          const accessToken = (document.getElementById("accessToken").value).trim();
+          const domain = (document.getElementById("domain").value).trim();
 
           if (player) {
             destroy();
@@ -78,6 +94,7 @@
           player = new EZUIKit.EZUIKitPlayer({
             id: "video-container", // 视频容器ID
             url: url,
+            accessToken: accessToken,
             // width: 600, // 8.2.0 版本开始支持 style 里面宽的值(如 "100%" 或 '100vw' 或 "600px" 或 600 或 "1em" 等等)
             height: 400,
             language: "en", // zh | en
@@ -86,12 +103,9 @@
             //   console.error("handleError", error);
             // },
             scaleMode: 1, // 默认 0 完全填充窗口，会有拉伸 1: 等比适配 2: 等比完全填充窗口, 超出隐藏 @sine 8.2.0
-            // env: {
-            //   // https://open.ys7.com/help/1772?h=domain
-            //   // domain默认是 https://open.ys7.com, 如果是私有化部署或海外的环境，请配置对应的domain
-            //   // The default domain is https://open.ys7.com If it is a private deployment or overseas (outside of China) environment, please configure the corresponding domain
-            //   domain: "https://open.ys7.com",
-            // },
+            env: {
+              domain: domain || "https://open.ys7.com",
+            },
             // 日志打印设置
             loggerOptions: {
               // player.setLoggerOptions(options)
