@@ -3,7 +3,7 @@
 <table>
 <tr><th>参数名</th><th>类型</th><th>描述</th><th>是否必选</th></tr>
 <tr><td>id</td><td>String</td><td>播放器容器DOM的id</td><td>Y</td></tr>
-<tr><td>accessToken</td><td>String</td><td>授权过程获取的access_token</td><td>Y</td></tr>
+<tr><td>accessToken</td><td>String</td><td>授权过程获取的access_token， 备注：accessToken 和 token 二选一，优先 accessToken</td><td>Y</td></tr>
 <tr><td>url</td><td>String</td><td>
 
 #### 直播
@@ -32,8 +32,8 @@ ezopen://open.ys7.com/${设备序列号}/{通道号}.hd.live<br/>
 
 </td><td>Y</td></tr>
 
-<tr><td>token</td><td>Object</td><td>小权限 token <a href="https://open.ys7.com/help/4293" target="_blank">https://open.ys7.com/help/4293</a> , 备注：accessToken 和 token 二选一 </td><td>N</td></tr>
-<tr><td>audio</td><td>boolean</td><td>是否默认开启声音 true：打开（默认） false：关闭    </td><td>N</td></tr>
+<tr><td>token</td><td>Object</td><td>小权限 token <a href="https://open.ys7.com/help/4293" target="_blank">https://open.ys7.com/help/4293</a> , 备注：accessToken 和 token 二选一，优先 accessToken</td><td>N</td></tr>
+<tr><td>muted</td><td>boolean</td><td>是否默认静音，默认 false  (v9.0.25 及以上支持)</td><td>N</td></tr>
 <tr><td>width</td><td>int</td><td>视频宽度，默认值为容器容器DOM宽度    </td><td>Y</td></tr>
 <tr><td>height</td><td>int</td><td>视频高度，默认值为容器容器DOM高度</td><td>Y</td></tr>
 <tr><td>staticPath</td><td>string</td><td>设置静态资源地址, 自定义可以自行下载 `ezuikit_static`放置在自己的服务器下， 设置 {staticPath: "/ezuikit_static"} </td><td>N</td></tr>
@@ -62,7 +62,6 @@ themeData将主题数据本地化，设置本地数据，需要删除template参
 
 配置示例：<a href="./themeData.md" target="_blank">themeData.md</a>
 </td><td>N</td></tr>
-<tr><td>plugin</td><td>String</td><td>按需加载插件，可选值： talk：对讲，示例：plugin:["talk"] </td><td>N</td></tr>
 <tr><td>handleSuccess</td><td>function</td><td>自动播放成功回调</td><td>N</td></tr>
 <tr><td>handleError</td><td>function</td><td>错误回调</td><td>N</td></tr>
 <tr><td>seekFrequency </td><td>function</td><td>为避免频繁拖动播放异常，可设置模板回放时间轴拖动防抖间隔，默认值为2000（2秒），可取2000（2秒），3000（3秒），4000（4秒），5000（5秒）</td><td>N</td></tr>
