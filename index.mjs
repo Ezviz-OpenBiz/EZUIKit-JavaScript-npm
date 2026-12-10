@@ -1,5 +1,5 @@
 /*
-* ezuikit.js v9.0.27-beta.3
+* ezuikit.js v9.0.27
 * ezuikit javascript for npm
 * Copyright (c) 2026-12-10 16:30:12 Ezviz-OpenBiz
 * Released under the MIT License.

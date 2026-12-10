@@ -1,12 +1,23 @@
-### v9.0.27-beta.1 (2026-11-09)
+### v9.0.27 (2026-12-10)
 
-### Fixed
+#### Feat
+
+- 画布渲染新增按窗口大小设置(`closeResolutionRender: true`)
+
+- 移除清晰度列表中的 `type: compatible`
+
+#### Fixed
 
 - 修复流头没有音频标识，流中有音频不能播放问题
 
+- 修复 `muted: true` 时 hls 没有静音
+
+- 修复调用 `changePlayUrl` 设置 videoLevel 时失效（回放切换直播时）
+
+
 ### v9.0.26 (2026-11-07)
 
-### Fixed
+#### Fixed
 
 - 修复 Ptz 导致内存泄漏
 
