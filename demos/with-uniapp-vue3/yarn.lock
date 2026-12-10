@@ -1420,35 +1420,28 @@
   resolved "https://registry.yarnpkg.com/@esbuild/win32-x64/-/win32-x64-0.20.2.tgz#9c907b21e30a52db959ba4f80bb01a0cc403d5cc"
   integrity sha512-N49X4lJX27+l9jbLKSqZ6bKNjzQvHaT8IIFUy+YIqmXQdjYCToGWwOItDrfby14c78aDd5NHQl29xingXfCdLQ==
 
-"@ezuikit/control-aichat@0.1.1-beta.1":
-  version "0.1.1-beta.1"
-  resolved "https://registry.yarnpkg.com/@ezuikit/control-aichat/-/control-aichat-0.1.1-beta.1.tgz#41c980cab7e879092c8f5793184b7438596daf83"
-  integrity sha512-vj5u4QnxGIbeVN1kIyDTifV1gFUTd4Pnz5JeAA8OlYexY0FcHCaKNarXDIBFVJwppAxdkrXMW6AuAlURr2lfUw==
+"@ezuikit/player-ezopen@9.3.1-beta.2":
+  version "9.3.1-beta.2"
+  resolved "https://registry.yarnpkg.com/@ezuikit/player-ezopen/-/player-ezopen-9.3.1-beta.2.tgz#17d2b82c2ba3d022f602ed35e11266296e38e33c"
+  integrity sha512-LFRIldrvcKfsBNmENLz9O/o2wfVHYogVblDZs4CWA3bOJNUo7zlyu5hH2wYorAU+zDhrmV1bbxnkwiAcCK0+9A==
   dependencies:
-    "@ezuikit/utils-i18n" "^2.0.1"
-
-"@ezuikit/player-ezopen@9.2.0-beta.5":
-  version "9.2.0-beta.5"
-  resolved "https://registry.yarnpkg.com/@ezuikit/player-ezopen/-/player-ezopen-9.2.0-beta.5.tgz#b5984aa332fbeb6a4f0b27574ff9ae49fc42848c"
-  integrity sha512-NH3LdPkVn7s3A+B+GvfbbWdSqVY3DN7Lz2EQqvnPm/BVXx88Ze5TBbjTkiJPhlgOaOGmssqQ19/ylzedw3Nk1g==
-  dependencies:
-    "@ezuikit/player-plugin-record" "9.3.0-beta.1"
+    "@ezuikit/player-plugin-record" "9.3.1-beta.3"
     "@ezuikit/utils-i18n" "^2.0.1"
     "@ezuikit/utils-logger" "^2.1.0"
     "@ezuikit/utils-service" "2.0.0"
-    "@ezuikit/utils-tools" "^2.0.7"
+    "@ezuikit/utils-tools" "^2.0.12"
     dayjs "^1.11.10"
     deepmerge "^4.3.1"
     eventemitter3 "^5.0.1"
     screenfull "^5.2.0"
     ua-parser-js "1.0.37"
 
-"@ezuikit/player-plugin-record@9.3.0-beta.1":
-  version "9.3.0-beta.1"
-  resolved "https://registry.yarnpkg.com/@ezuikit/player-plugin-record/-/player-plugin-record-9.3.0-beta.1.tgz#7c7b7103c1a69d7535210a03ac936eea1108d3d6"
-  integrity sha512-qkzwxuwT4UyyYs9dI2d3PbTsYhHRpyWrZtI4T/npbKU740muwoRPpehT1o5WBPyln1CHSTwjM87GmIEx5b5EIQ==
+"@ezuikit/player-plugin-record@9.3.1-beta.3":
+  version "9.3.1-beta.3"
+  resolved "https://registry.yarnpkg.com/@ezuikit/player-plugin-record/-/player-plugin-record-9.3.1-beta.3.tgz#6716faa4675ac3eb19ccaa2a9176584b3a2dc175"
+  integrity sha512-oajFbXD5qVSZpNliVn9vXLa43DJUbdfo3Se1j6DrHjDlTCxDBUn9ru5kFyMi/VKKs3dJQkiu4NRkeBPY7oS9lw==
   dependencies:
-    "@ezuikit/utils-tools" "^2.0.7"
+    "@ezuikit/utils-tools" "^2.0.12"
 
 "@ezuikit/utils-collect@0.1.1":
   version "0.1.1"
@@ -1474,20 +1467,15 @@
   dependencies:
     "@ezuikit/utils-tools" "^2.0.5"
 
-"@ezuikit/utils-tools@2.0.9":
-  version "2.0.9"
-  resolved "https://registry.yarnpkg.com/@ezuikit/utils-tools/-/utils-tools-2.0.9.tgz#17689c11b768da53ed426e7674bc823f2927badb"
-  integrity sha512-GokUQiYNHG8cJkqU4OAJD2Dm3pXiFHvlYTYm+aw3HMTAdeERSpAgGQuWX6PHhy9GaaOiZunC5c1oRfQPnZfyfQ==
+"@ezuikit/utils-tools@2.0.12", "@ezuikit/utils-tools@^2.0.12":
+  version "2.0.12"
+  resolved "https://registry.yarnpkg.com/@ezuikit/utils-tools/-/utils-tools-2.0.12.tgz#2aaf4a5786ce4f9b2a4bcf8e697c1ee23396ce17"
+  integrity sha512-8vmRbcy4S4fRvberggzv6SwBOV7EEv4LYYCPzdgPujaYeaXog56zKuFMc2FMgMV6TF9EFHRA9fmHTGBYv8LHqg==
 
 "@ezuikit/utils-tools@^2.0.5":
   version "2.0.6"
   resolved "https://registry.yarnpkg.com/@ezuikit/utils-tools/-/utils-tools-2.0.6.tgz#a0d984f362ed9cfdc582b9426c5d651471acab08"
   integrity sha512-1XUk8IY28FpspjzgbbVEfcsRiwKx9l5ltjOYw9RYh3BK2XAKv2B2N+79RCQ1qfmjLVsHLx2H8xTwSJECSWcnqg==
-
-"@ezuikit/utils-tools@^2.0.7":
-  version "2.0.7"
-  resolved "https://registry.yarnpkg.com/@ezuikit/utils-tools/-/utils-tools-2.0.7.tgz#96053009c89a894242deda4e1bd2bfed9c229603"
-  integrity sha512-phxKRP17FunG0cwLLK951V18x96EzwO5XSfZ+FfI4jv8agbujV5HtY709lpXM0H5j4XC7pZryT70wjdRFASQgA==
 
 "@intlify/core-base@9.1.9":
   version "9.1.9"
@@ -1919,11 +1907,6 @@
   dependencies:
     "@jridgewell/resolve-uri" "^3.1.0"
     "@jridgewell/sourcemap-codec" "^1.4.14"
-
-"@juggle/resize-observer@^3.4.0":
-  version "3.4.0"
-  resolved "https://registry.yarnpkg.com/@juggle/resize-observer/-/resize-observer-3.4.0.tgz#08d6c5e20cf7e4cc02fd181c4b0c225cd31dbb60"
-  integrity sha512-dfLbk+PwWvFzSxwk3n5ySL0hfBog779o8h68wK/7/APo/7cgyWp5jcXockbxdk5kFRkbeXWm4Fbi9FrdN381sA==
 
 "@nodelib/fs.scandir@2.1.5":
   version "2.1.5"
@@ -2903,18 +2886,16 @@ exsolve@^1.0.7:
   resolved "https://registry.yarnpkg.com/exsolve/-/exsolve-1.0.7.tgz#3b74e4c7ca5c5f9a19c3626ca857309fa99f9e9e"
   integrity sha512-VO5fQUzZtI6C+vx4w/4BWJpg3s/5l+6pRQEHzFRM8WFi4XffSP1Z+4qi7GbjWbvRQEbdIco5mIMq+zX4rPuLrw==
 
-ezuikit-js@9.0.26:
-  version "9.0.26"
-  resolved "https://registry.yarnpkg.com/ezuikit-js/-/ezuikit-js-9.0.26.tgz#b05e4d5def4bf97887f01e6a6cb435aa7b3deb91"
-  integrity sha512-Q2gRq5LKu+bXX/lw/pbMeiqO04iltvPklgaJbaQSGWSjpO6VtBXB0o4xbegr7WcuhydhqcSTEXxU33OioP2Z+g==
+ezuikit-js@9.0.27:
+  version "9.0.27"
+  resolved "https://registry.yarnpkg.com/ezuikit-js/-/ezuikit-js-9.0.27.tgz#961f3050bb3817ae24b9abbf2c3cf8aa60830496"
+  integrity sha512-05Y3HIvAmCyG3gfBqxOHLuURbCStQ3F0IjTpquIBEMf0VyC5ptVMWDhj+CXN9f7vnnSE4oYxPaoA8yxRwbFEXw==
   dependencies:
-    "@ezuikit/control-aichat" "0.1.1-beta.1"
-    "@ezuikit/player-ezopen" "9.2.0-beta.5"
+    "@ezuikit/player-ezopen" "9.3.1-beta.2"
     "@ezuikit/utils-collect" "0.1.1"
     "@ezuikit/utils-i18n" "2.0.1"
     "@ezuikit/utils-logger" "2.1.0"
-    "@ezuikit/utils-tools" "2.0.9"
-    "@juggle/resize-observer" "^3.4.0"
+    "@ezuikit/utils-tools" "2.0.12"
     "@skax/delegate" "4.0.2"
     abortcontroller-polyfill "^1.7.5"
     debounce-promise "^3.1.2"

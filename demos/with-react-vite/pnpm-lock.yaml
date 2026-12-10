@@ -15,8 +15,8 @@ importers:
         specifier: ^2.5.1
         version: 2.5.1
       ezuikit-js:
-        specifier: 9.0.26
-        version: 9.0.26
+        specifier: 9.0.27
+        version: 9.0.27
       react:
         specifier: ^18.2.0
         version: 18.3.1
@@ -695,9 +695,6 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@ezuikit/control-aichat@0.1.1-beta.1':
-    resolution: {integrity: sha512-vj5u4QnxGIbeVN1kIyDTifV1gFUTd4Pnz5JeAA8OlYexY0FcHCaKNarXDIBFVJwppAxdkrXMW6AuAlURr2lfUw==}
-
   '@ezuikit/control-date-picker@2.1.2-beta.1':
     resolution: {integrity: sha512-IGbJ0J+SifQSOMdCjnTQMJZWlD+qEqQHgWYtCWUtGP82q6pOwMGbSBE6PU1OneU7mjy9PyuvUE8Y17ylof5cFg==}
 
@@ -722,11 +719,11 @@ packages:
   '@ezuikit/control-zoom@1.0.0-beta.4':
     resolution: {integrity: sha512-MG+weJeYSeh86LyZWFseUSWw9VCkyKFIE0V58Nee1+NCIuctbTd9fBmtAexX8xHEiApHKDwfQmwc+xlUZgTb6Q==}
 
-  '@ezuikit/player-ezopen@9.2.0-beta.5':
-    resolution: {integrity: sha512-NH3LdPkVn7s3A+B+GvfbbWdSqVY3DN7Lz2EQqvnPm/BVXx88Ze5TBbjTkiJPhlgOaOGmssqQ19/ylzedw3Nk1g==}
+  '@ezuikit/player-ezopen@9.3.1-beta.2':
+    resolution: {integrity: sha512-LFRIldrvcKfsBNmENLz9O/o2wfVHYogVblDZs4CWA3bOJNUo7zlyu5hH2wYorAU+zDhrmV1bbxnkwiAcCK0+9A==}
 
-  '@ezuikit/player-plugin-record@9.3.0-beta.1':
-    resolution: {integrity: sha512-qkzwxuwT4UyyYs9dI2d3PbTsYhHRpyWrZtI4T/npbKU740muwoRPpehT1o5WBPyln1CHSTwjM87GmIEx5b5EIQ==}
+  '@ezuikit/player-plugin-record@9.3.1-beta.3':
+    resolution: {integrity: sha512-oajFbXD5qVSZpNliVn9vXLa43DJUbdfo3Se1j6DrHjDlTCxDBUn9ru5kFyMi/VKKs3dJQkiu4NRkeBPY7oS9lw==}
 
   '@ezuikit/player-theme@3.1.9-beta.1':
     resolution: {integrity: sha512-hHIH7rLVTEGwlzA12DyJtIXStRyKzIXuydOc712tWI/1CYdN5fuUAhg6Lrieodb4KjFKV6CEpuwIfdSeYcrAKA==}
@@ -742,6 +739,9 @@ packages:
 
   '@ezuikit/utils-service@2.0.0':
     resolution: {integrity: sha512-CBCPMw3uwd/vCh/YS+fZPMJrmg0LmCPO5bVkAon6VxjJJxwpVNcVb15sNbZyGR52JYt3wq7UEhnqHMprHnCSEA==}
+
+  '@ezuikit/utils-tools@2.0.12':
+    resolution: {integrity: sha512-8vmRbcy4S4fRvberggzv6SwBOV7EEv4LYYCPzdgPujaYeaXog56zKuFMc2FMgMV6TF9EFHRA9fmHTGBYv8LHqg==}
 
   '@ezuikit/utils-tools@2.0.9':
     resolution: {integrity: sha512-GokUQiYNHG8cJkqU4OAJD2Dm3pXiFHvlYTYm+aw3HMTAdeERSpAgGQuWX6PHhy9GaaOiZunC5c1oRfQPnZfyfQ==}
@@ -773,7 +773,6 @@ packages:
     engines: {node: ^22.20 || ^24.12 || >=25}
     cpu: [x64]
     os: [linux]
-    libc: [glibc]
 
   '@pkgr/core@0.2.10':
     resolution: {integrity: sha512-x6fFWCeak8aCGfqZfe6CXYt5xVjxe9Os1cIPmVRcToInKLjhJkRVXvJ/L3/1KxFkjDQdbZV/YsuLKqa8t/xKpA==}
@@ -816,79 +815,66 @@ packages:
     resolution: {integrity: sha512-qWc6qbc+25ugG9vqPR9P422KJBbVfZ05mjcMggoq8tsfWP+eRfC+/tiDdIlRF5VL2pDVZWN9zAhWsmu7R1+7Dw==}
     cpu: [arm]
     os: [linux]
-    libc: [glibc]
 
   '@rollup/rollup-linux-arm-musleabihf@4.64.6':
     resolution: {integrity: sha512-V4Nwkp8844X/Xnww3PI1LYS0YPei8XQEVG70R+5MPZGO7AhYoun4hCN7Svs4U3wbQLZbwiz+9xRFhUZZdRl8Ww==}
     cpu: [arm]
     os: [linux]
-    libc: [musl]
 
   '@rollup/rollup-linux-arm64-gnu@4.64.6':
     resolution: {integrity: sha512-xb72A1aPaaIsp+a88VtRae/ovIEXislbUMyp7b9AQQU7ZkP2m/+ik6DW9TQcJyw5R8/RIailF9zExYwkjR++UA==}
     cpu: [arm64]
     os: [linux]
-    libc: [glibc]
 
   '@rollup/rollup-linux-arm64-musl@4.64.6':
     resolution: {integrity: sha512-pbcs1BVBwC43hZkjhjlF8Rx8m5G0KnhLZs9Azy/gqccP6UsNSzJr0hKGIAVPqzAH1O/NdPxxC9GVGb4msQg/aw==}
     cpu: [arm64]
     os: [linux]
-    libc: [musl]
 
   '@rollup/rollup-linux-loong64-gnu@4.64.6':
     resolution: {integrity: sha512-EKOC8os6Vsg487ZLKUqzLF99Jsmnq6tu7O7mAELakNpcA+8KadktFf/JYdRuHe/DzCUXmN38pUKu4XBcKlqGbQ==}
     cpu: [loong64]
     os: [linux]
-    libc: [glibc]
 
   '@rollup/rollup-linux-loong64-musl@4.64.6':
     resolution: {integrity: sha512-v/SQ68GnSlr/HyjB79sNXesGDwkOPu9JjbHfmWaymCiM+nZsQ9TstG1KfA4MuEvTr2d3PoY8PhFxj9bt0e32JA==}
     cpu: [loong64]
     os: [linux]
-    libc: [musl]
 
   '@rollup/rollup-linux-ppc64-gnu@4.64.6':
     resolution: {integrity: sha512-G3pmliMQ7r15zFFNwBlaT/xTdSLi4lfgI7CUrQueyKYheNVhrd8JrWCE6Ll8xf4AA1RZFqq+mNJYntiElsVOyA==}
     cpu: [ppc64]
     os: [linux]
-    libc: [glibc]
 
   '@rollup/rollup-linux-ppc64-musl@4.64.6':
     resolution: {integrity: sha512-XQTB/IPoB/wG6x/wu9uomAt8YH61IAr5iZTubMiad/lu88sotq2ocz9hJd556+Jz2kIkF7ZQZIsUuWE3OWqtcA==}
     cpu: [ppc64]
     os: [linux]
-    libc: [musl]
 
   '@rollup/rollup-linux-riscv64-gnu@4.64.6':
     resolution: {integrity: sha512-O5mpokth6+ydMuwiGtY8fIjvOBfH7u6SzmDNmZ3k6GK5C6iEAC2q2ZN/T5L9jYILx0IcCT0KnfMDihQ5yQFSBw==}
     cpu: [riscv64]
     os: [linux]
-    libc: [glibc]
 
   '@rollup/rollup-linux-riscv64-musl@4.64.6':
     resolution: {integrity: sha512-aIFxbAD9v3TvIaEDsKmukjcDg1JS4/tFXw8SHyQQgzOwzWCQ4cyDK7Ju1pQKqUXDFkEu/BZCFDCDATsKhQcB/Q==}
     cpu: [riscv64]
     os: [linux]
-    libc: [musl]
 
   '@rollup/rollup-linux-s390x-gnu@4.64.6':
     resolution: {integrity: sha512-fuNo1UwBc6BxnHDOxxguQL/InhheMN3RJcJMb0b4xP8r5Q3CNCrJbVg0eCIFuJ4e/zAfjR2gYbOfbzO/G7CIyw==}
     cpu: [s390x]
     os: [linux]
-    libc: [glibc]
 
   '@rollup/rollup-linux-x64-gnu@4.64.6':
     resolution: {integrity: sha512-05v6wFKDKJPZs9xlytVrrRu6IbRuoSvlH9xNwEOafXsKyjBFZPvAcZz2VIAB/M+lblYeKa9iOYC4RDVdfcAAaw==}
     cpu: [x64]
     os: [linux]
-    libc: [glibc]
 
   '@rollup/rollup-linux-x64-musl@4.64.6':
     resolution: {integrity: sha512-wJXKcdMjvkc/FaavZXNP1yW4i0pfOmhZAIWRSLG2yJ0PB0TWi7dkLErhX0u0vptDcXKKO/m1Y/YTeuyvb2MXwg==}
     cpu: [x64]
     os: [linux]
-    libc: [musl]
 
   '@rollup/rollup-openbsd-x64@4.64.6':
     resolution: {integrity: sha512-cwg7/h0ThvJwy8CBkmACdiHAxRWpbsCmIsjOt+Zzx0hTnIcSUmKYEV03bGg+hD827OnwUsbKh1ZZDW754xWyBA==}
@@ -952,42 +938,36 @@ packages:
     engines: {node: '>=10'}
     cpu: [arm64]
     os: [linux]
-    libc: [glibc]
 
   '@swc/core-linux-arm64-musl@1.16.18':
     resolution: {integrity: sha512-pkzGVxrAQu5+febW1a/Aiph3YJk0UiJKXoWbxnDVEIOZWkk5aETHTuyVsOQ3kOgn2dzNMvJVeqcoEQdH+ntqWQ==}
     engines: {node: '>=10'}
     cpu: [arm64]
     os: [linux]
-    libc: [musl]
 
   '@swc/core-linux-ppc64-gnu@1.16.18':
     resolution: {integrity: sha512-v9kiu4as1pJyQ8ESFTtMNydZ99m86QXLfAtm+XiKPKS93pXL80BCaXokAs9ebioGkIXgmwfbzUCdUC62H3JWkw==}
     engines: {node: '>=10'}
     cpu: [ppc64]
     os: [linux]
-    libc: [glibc]
 
   '@swc/core-linux-s390x-gnu@1.16.18':
     resolution: {integrity: sha512-vU7TKRJ26i86YQr4QY/5bdcH72KzkBbSSUfPlErW6d6KOR47BcVGlYZFTcMMYlmd3CVSXFHW18tBSila66YfoA==}
     engines: {node: '>=10'}
     cpu: [s390x]
     os: [linux]
-    libc: [glibc]
 
   '@swc/core-linux-x64-gnu@1.16.18':
     resolution: {integrity: sha512-Ml6kbe0BoVJkSgmYPAEUudGcu84jaQeqDN8xeMumbwNpT0vlmm7241Ddp9XKCjQABvjomnXF0OiNOAfjBhNDNw==}
     engines: {node: '>=10'}
     cpu: [x64]
     os: [linux]
-    libc: [glibc]
 
   '@swc/core-linux-x64-musl@1.16.18':
     resolution: {integrity: sha512-TGU24+QmmS8y/hg0BLKgOU3W5TCcQC9bgGl8AB0R61gTNQdWdcmCehRLAJwlZfxtAml66xMJ6PWrX8NKrABOsA==}
     engines: {node: '>=10'}
     cpu: [x64]
     os: [linux]
-    libc: [musl]
 
   '@swc/core-win32-arm64-msvc@1.16.18':
     resolution: {integrity: sha512-S53hm7Amc3YV8t2BUT6R7J+zSnwiGarG+GnxMca4W0uMkxBZ3Gl6jBwEgb6YqrYjf2DzOuRfauztqptCO76a/w==}
@@ -1167,8 +1147,8 @@ packages:
   eventemitter3@5.0.4:
     resolution: {integrity: sha512-mlsTRyGaPBjPedk6Bvw+aqbsXDtoAyAzm5MO7JgU+yVRyMQ5O8bD4Kcci7BS85f93veegeCPkL8R4GLClnjLFw==}
 
-  ezuikit-js@9.0.26:
-    resolution: {integrity: sha512-Q2gRq5LKu+bXX/lw/pbMeiqO04iltvPklgaJbaQSGWSjpO6VtBXB0o4xbegr7WcuhydhqcSTEXxU33OioP2Z+g==}
+  ezuikit-js@9.0.27:
+    resolution: {integrity: sha512-05Y3HIvAmCyG3gfBqxOHLuURbCStQ3F0IjTpquIBEMf0VyC5ptVMWDhj+CXN9f7vnnSE4oYxPaoA8yxRwbFEXw==}
 
   fetch-blob@3.2.0:
     resolution: {integrity: sha512-7yAQpD2UMJzLi1Dqv7qFYnPbaPx7ZfFK6PiIxQ4PfkGPyNyl2Ugx+a/umUonmKqjhM4DnfbMvdX6otXq83soQQ==}
@@ -2182,10 +2162,6 @@ snapshots:
   '@esbuild/win32-x64@0.21.5':
     optional: true
 
-  '@ezuikit/control-aichat@0.1.1-beta.1':
-    dependencies:
-      '@ezuikit/utils-i18n': 2.0.1
-
   '@ezuikit/control-date-picker@2.1.2-beta.1':
     dependencies:
       '@ezuikit/utils-i18n': 2.0.1
@@ -2231,22 +2207,22 @@ snapshots:
 
   '@ezuikit/control-zoom@1.0.0-beta.4': {}
 
-  '@ezuikit/player-ezopen@9.2.0-beta.5':
+  '@ezuikit/player-ezopen@9.3.1-beta.2':
     dependencies:
-      '@ezuikit/player-plugin-record': 9.3.0-beta.1
+      '@ezuikit/player-plugin-record': 9.3.1-beta.3
       '@ezuikit/utils-i18n': 2.0.1
       '@ezuikit/utils-logger': 2.1.0
       '@ezuikit/utils-service': 2.0.0
-      '@ezuikit/utils-tools': 2.0.9
+      '@ezuikit/utils-tools': 2.0.12
       dayjs: 1.11.23
       deepmerge: 4.3.1
       eventemitter3: 5.0.4
       screenfull: 5.2.0
       ua-parser-js: 1.0.37
 
-  '@ezuikit/player-plugin-record@9.3.0-beta.1':
+  '@ezuikit/player-plugin-record@9.3.1-beta.3':
     dependencies:
-      '@ezuikit/utils-tools': 2.0.9
+      '@ezuikit/utils-tools': 2.0.12
 
   '@ezuikit/player-theme@3.1.9-beta.1':
     dependencies:
@@ -2276,7 +2252,9 @@ snapshots:
 
   '@ezuikit/utils-service@2.0.0':
     dependencies:
-      '@ezuikit/utils-tools': 2.0.9
+      '@ezuikit/utils-tools': 2.0.12
+
+  '@ezuikit/utils-tools@2.0.12': {}
 
   '@ezuikit/utils-tools@2.0.9': {}
 
@@ -2611,15 +2589,13 @@ snapshots:
 
   eventemitter3@5.0.4: {}
 
-  ezuikit-js@9.0.26:
+  ezuikit-js@9.0.27:
     dependencies:
-      '@ezuikit/control-aichat': 0.1.1-beta.1
-      '@ezuikit/player-ezopen': 9.2.0-beta.5
+      '@ezuikit/player-ezopen': 9.3.1-beta.2
       '@ezuikit/utils-collect': 0.1.1
       '@ezuikit/utils-i18n': 2.0.1
       '@ezuikit/utils-logger': 2.1.0
-      '@ezuikit/utils-tools': 2.0.9
-      '@juggle/resize-observer': 3.4.0
+      '@ezuikit/utils-tools': 2.0.12
       '@skax/delegate': 4.0.2
       abortcontroller-polyfill: 1.7.8
       debounce-promise: 3.1.2
