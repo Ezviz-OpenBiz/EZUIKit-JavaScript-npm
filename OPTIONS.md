@@ -36,7 +36,7 @@ ezopen://open.ys7.com/${设备序列号}/{通道号}.hd.live<br/>
 <tr><td>muted</td><td>boolean</td><td>是否默认静音，默认 false  (v9.x 及以上支持)</td><td>N</td></tr>
 <tr><td>width</td><td>int</td><td>视频宽度，默认值为容器容器DOM宽度    </td><td>Y</td></tr>
 <tr><td>height</td><td>int</td><td>视频高度，默认值为容器容器DOM高度</td><td>Y</td></tr>
-<tr><td>staticPath</td><td>string</td><td>设置静态资源地址, 自定义可以自行下载 `ezuikit_static`放置在自己的服务器下， 设置 {staticPath: "/ezuikit_static"} </td><td>N</td></tr>
+<tr><td>staticPath</td><td>string</td><td>设置静态资源地址, 自定义可以自行下载 `ezuikit_static`放置在自己的服务器下， 设置 {staticPath: "/ezuikit_static"} 强烈推荐这种方式 </td><td>N</td></tr>
 <tr><td>template</td><td>String</td><td>
 
 <table style="display:inline-block;width:700px">

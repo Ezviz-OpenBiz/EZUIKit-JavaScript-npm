@@ -1,6 +1,9 @@
 <template>
     <div id="app">
-        <Player />
+        <button @click="showImportExample = false">原有示例</button>
+        <button @click="showImportExample = true">import 示例</button>
+        <Player v-if="!showImportExample" />
+        <ImportPlayer v-else />
     </div>
 </template>
 
@@ -11,6 +14,12 @@ export default {
     name: "App",
     components: {
         Player,
+        ImportPlayer: () => import("./components/ImportPlayer.vue"),
+    },
+    data() {
+        return {
+            showImportExample: false,
+        };
     },
 };
 </script>

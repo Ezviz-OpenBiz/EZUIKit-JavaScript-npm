@@ -15,8 +15,8 @@ importers:
         specifier: ^2.5.1
         version: 2.5.1
       ezuikit-js:
-        specifier: 9.0.27
-        version: 9.0.27
+        specifier: 9.0.28-beta.1
+        version: 9.0.28-beta.1
       react:
         specifier: ^18.2.0
         version: 18.3.1
@@ -719,11 +719,11 @@ packages:
   '@ezuikit/control-zoom@1.0.0-beta.4':
     resolution: {integrity: sha512-MG+weJeYSeh86LyZWFseUSWw9VCkyKFIE0V58Nee1+NCIuctbTd9fBmtAexX8xHEiApHKDwfQmwc+xlUZgTb6Q==}
 
-  '@ezuikit/player-ezopen@9.3.1-beta.2':
-    resolution: {integrity: sha512-LFRIldrvcKfsBNmENLz9O/o2wfVHYogVblDZs4CWA3bOJNUo7zlyu5hH2wYorAU+zDhrmV1bbxnkwiAcCK0+9A==}
+  '@ezuikit/player-ezopen@9.3.1-beta.3':
+    resolution: {integrity: sha512-UyThZBKqRat7E2MnXm2dwLiUtIpKMl6ko6yfTjqpBlsM4MPJGhKtjqKWYUlYXOxfwUXZ4FUS+ZDTWObJ9npg/Q==}
 
-  '@ezuikit/player-plugin-record@9.3.1-beta.3':
-    resolution: {integrity: sha512-oajFbXD5qVSZpNliVn9vXLa43DJUbdfo3Se1j6DrHjDlTCxDBUn9ru5kFyMi/VKKs3dJQkiu4NRkeBPY7oS9lw==}
+  '@ezuikit/player-plugin-record@9.3.1':
+    resolution: {integrity: sha512-nOR7LXHYcBlQVfb6QaMcJ1lCxZfWglT4zMiYjNjt8tV7V0rlAo5/cirnkNOHoDIdkX93jD2FdYNYPCuTDu4cTw==}
 
   '@ezuikit/player-theme@3.1.9-beta.1':
     resolution: {integrity: sha512-hHIH7rLVTEGwlzA12DyJtIXStRyKzIXuydOc712tWI/1CYdN5fuUAhg6Lrieodb4KjFKV6CEpuwIfdSeYcrAKA==}
@@ -740,8 +740,8 @@ packages:
   '@ezuikit/utils-service@2.0.0':
     resolution: {integrity: sha512-CBCPMw3uwd/vCh/YS+fZPMJrmg0LmCPO5bVkAon6VxjJJxwpVNcVb15sNbZyGR52JYt3wq7UEhnqHMprHnCSEA==}
 
-  '@ezuikit/utils-tools@2.0.12':
-    resolution: {integrity: sha512-8vmRbcy4S4fRvberggzv6SwBOV7EEv4LYYCPzdgPujaYeaXog56zKuFMc2FMgMV6TF9EFHRA9fmHTGBYv8LHqg==}
+  '@ezuikit/utils-tools@2.0.13':
+    resolution: {integrity: sha512-CJfZO/aPToj40tpfyGnGhgmK82YP6RfkQ7tMXdNce5WTMuFatJZ8uAI7SqJnD2sZPJ8D/GiGdnbbBGE1CAIONg==}
 
   '@ezuikit/utils-tools@2.0.9':
     resolution: {integrity: sha512-GokUQiYNHG8cJkqU4OAJD2Dm3pXiFHvlYTYm+aw3HMTAdeERSpAgGQuWX6PHhy9GaaOiZunC5c1oRfQPnZfyfQ==}
@@ -1147,8 +1147,8 @@ packages:
   eventemitter3@5.0.4:
     resolution: {integrity: sha512-mlsTRyGaPBjPedk6Bvw+aqbsXDtoAyAzm5MO7JgU+yVRyMQ5O8bD4Kcci7BS85f93veegeCPkL8R4GLClnjLFw==}
 
-  ezuikit-js@9.0.27:
-    resolution: {integrity: sha512-05Y3HIvAmCyG3gfBqxOHLuURbCStQ3F0IjTpquIBEMf0VyC5ptVMWDhj+CXN9f7vnnSE4oYxPaoA8yxRwbFEXw==}
+  ezuikit-js@9.0.28-beta.1:
+    resolution: {integrity: sha512-ZhXtwlhjKQy83MqYUO82rW3ntULnH5feKXgipiIDHEHRDQj1eyJil/JJYeu2Ri5SxrRKerqTJEeQvF2C7SlC8Q==}
 
   fetch-blob@3.2.0:
     resolution: {integrity: sha512-7yAQpD2UMJzLi1Dqv7qFYnPbaPx7ZfFK6PiIxQ4PfkGPyNyl2Ugx+a/umUonmKqjhM4DnfbMvdX6otXq83soQQ==}
@@ -2207,22 +2207,22 @@ snapshots:
 
   '@ezuikit/control-zoom@1.0.0-beta.4': {}
 
-  '@ezuikit/player-ezopen@9.3.1-beta.2':
+  '@ezuikit/player-ezopen@9.3.1-beta.3':
     dependencies:
-      '@ezuikit/player-plugin-record': 9.3.1-beta.3
+      '@ezuikit/player-plugin-record': 9.3.1
       '@ezuikit/utils-i18n': 2.0.1
       '@ezuikit/utils-logger': 2.1.0
       '@ezuikit/utils-service': 2.0.0
-      '@ezuikit/utils-tools': 2.0.12
+      '@ezuikit/utils-tools': 2.0.13
       dayjs: 1.11.23
       deepmerge: 4.3.1
       eventemitter3: 5.0.4
       screenfull: 5.2.0
       ua-parser-js: 1.0.37
 
-  '@ezuikit/player-plugin-record@9.3.1-beta.3':
+  '@ezuikit/player-plugin-record@9.3.1':
     dependencies:
-      '@ezuikit/utils-tools': 2.0.12
+      '@ezuikit/utils-tools': 2.0.13
 
   '@ezuikit/player-theme@3.1.9-beta.1':
     dependencies:
@@ -2252,9 +2252,9 @@ snapshots:
 
   '@ezuikit/utils-service@2.0.0':
     dependencies:
-      '@ezuikit/utils-tools': 2.0.12
+      '@ezuikit/utils-tools': 2.0.13
 
-  '@ezuikit/utils-tools@2.0.12': {}
+  '@ezuikit/utils-tools@2.0.13': {}
 
   '@ezuikit/utils-tools@2.0.9': {}
 
@@ -2589,13 +2589,13 @@ snapshots:
 
   eventemitter3@5.0.4: {}
 
-  ezuikit-js@9.0.27:
+  ezuikit-js@9.0.28-beta.1:
     dependencies:
-      '@ezuikit/player-ezopen': 9.3.1-beta.2
+      '@ezuikit/player-ezopen': 9.3.1-beta.3
       '@ezuikit/utils-collect': 0.1.1
       '@ezuikit/utils-i18n': 2.0.1
       '@ezuikit/utils-logger': 2.1.0
-      '@ezuikit/utils-tools': 2.0.12
+      '@ezuikit/utils-tools': 2.0.13
       '@skax/delegate': 4.0.2
       abortcontroller-polyfill: 1.7.8
       debounce-promise: 3.1.2

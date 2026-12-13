@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useRef } from "react";
 import { EZUIKitPlayer } from "ezuikit-js";
 import { isMobile } from "./utils";
 
-const Player = () => {
+const Player = ({ importMode = false }: { importMode?: boolean }) => {
   const player = useRef<any>(null);
   const urlRef = useRef<HTMLInputElement>(null);
   const accessTokenRef = useRef<HTMLInputElement>(null);
@@ -24,7 +24,7 @@ const Player = () => {
     []
   );
 
-  const initPlayer = useCallback(() => {
+  const initPlayer = useCallback(async () => {
     if (document.getElementById("player-container")) {
       let width = 600;
       let height = 400;
@@ -51,8 +51,19 @@ const Player = () => {
         player.current = null;
       }
 
+      let PlayerConstructor = EZUIKitPlayer;
+      if (importMode) {
+        try {
+          const bundle = await import("ezuikit-js/ezuikit.js");
+          PlayerConstructor = bundle.default.EZUIKitPlayer;
+        } catch (error) {
+          console.error("Failed to load ezuikit.js bundle", error);
+          return;
+        }
+      }
+
       if (typeof window !== "undefined") {
-        player.current = new EZUIKitPlayer({
+        player.current = new PlayerConstructor({
           id: "player-container",
           url,
           accessToken,
@@ -140,7 +151,7 @@ const Player = () => {
         },
       );
     }
-  }, []);
+  }, [importMode]);
 
   /** 播放 */
   const handlePlay = useCallback(() => {
@@ -230,7 +241,11 @@ const Player = () => {
 
   return (
     <div className="player-wrapper">
-      <h2>ezopen使用示例 (Example of using ezopen)：</h2>
+  <h2>
+    {importMode
+      ? "ezuikit.js import 示例"
+      : "ezopen使用示例 (Example of using ezopen)："}
+  </h2>
       <div>
         <div id="player-container"></div>
       </div>

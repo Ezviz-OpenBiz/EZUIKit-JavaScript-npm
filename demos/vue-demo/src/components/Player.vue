@@ -1,5 +1,6 @@
 <template>
   <div class="player-box">
+    <h2>{{ importMode ? "ezuikit.js import 示例" : "ezuikit-js 示例" }}</h2>
     <div>
       <div id="video-container" style="height: 400px"></div>
       <div style="display: flex; justify-content: center;">
@@ -40,6 +41,10 @@ export default {
   name: "Player",
   props: {
     msg: String,
+    importMode: {
+      type: Boolean,
+      default: false,
+    },
   },
   data() {
     return {
@@ -63,7 +68,7 @@ export default {
     }
   },
   methods: {
-    init() {
+    async init() {
       if (player) {
         this.destroy();
       }
@@ -73,7 +78,13 @@ export default {
       //   .then((res) => {
       //     var accessToken = res.data.accessToken;
       //   });
-      player = new EZUIKitPlayer({
+      let PlayerConstructor = EZUIKitPlayer;
+      if (this.importMode) {
+        const bundle = await import("ezuikit-js/ezuikit.js");
+        PlayerConstructor = bundle.default.EZUIKitPlayer;
+      }
+
+      player = new PlayerConstructor({
         id: "video-container", // 视频容器ID
         accessToken: this.accessToken,
         url: this.url,

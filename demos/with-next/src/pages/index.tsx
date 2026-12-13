@@ -1,5 +1,5 @@
 "use client";
-import React from 'react'
+import React, { useState } from 'react'
 import dynamic from 'next/dynamic';
 
 /**
@@ -8,7 +8,18 @@ import dynamic from 'next/dynamic';
 const Player = dynamic(() => import('@/components/Player'), {
     ssr: false // This ensures the component is not SSR'd
 });
+const ImportPlayer = dynamic(() => import('@/components/ImportPlayer'), {
+    ssr: false
+});
 
 export default function Page() {
-  return <Player />
+  const [showImportExample, setShowImportExample] = useState(false);
+
+  return (
+    <>
+      <button onClick={() => setShowImportExample(false)}>原有示例</button>
+      <button onClick={() => setShowImportExample(true)}>import 示例</button>
+      {showImportExample ? <ImportPlayer /> : <Player />}
+    </>
+  )
 }

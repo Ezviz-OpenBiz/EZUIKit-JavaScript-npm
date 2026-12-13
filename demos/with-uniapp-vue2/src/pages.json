@@ -5,6 +5,12 @@
 			"style": {
 				"navigationBarTitleText": "uni-app"
 			}
+		},
+		{
+			"path": "pages/import/index",
+			"style": {
+				"navigationBarTitleText": "import 示例"
+			}
 		}
 	],
 	"globalStyle": {

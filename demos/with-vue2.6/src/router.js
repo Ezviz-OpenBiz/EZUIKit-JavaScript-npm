@@ -16,6 +16,10 @@ const router = new VueRouter({
       path: "/multi",
       component: Multi,
     },
+    {
+      path: "/import",
+      component: () => import("./pages/Import.vue"),
+    },
   ],
 });
 

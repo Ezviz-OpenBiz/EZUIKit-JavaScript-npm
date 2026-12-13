@@ -2,6 +2,8 @@
 import { EZUIKitPlayer } from "ezuikit-js";
 import { onMounted, onBeforeUnmount, ref } from "vue";
 
+const props = defineProps<{ importMode?: boolean }>();
+
 interface IPlayer {
   play: Function;
   stop: Function;
@@ -94,7 +96,7 @@ const destroy = () => {
   }
 };
 
-const init = () => {
+const init = async () => {
   if (player) {
     destroy();
   }
@@ -103,7 +105,18 @@ const init = () => {
   //   .then((response) => response.json())
   //   .then((res) => {
   //     var accessToken = res.data.accessToken;
-  player = new EZUIKitPlayer({
+  let PlayerConstructor = EZUIKitPlayer;
+  if (props.importMode) {
+    try {
+      const bundle = await import("ezuikit-js/ezuikit.js");
+      PlayerConstructor = bundle.default.EZUIKitPlayer;
+    } catch (error) {
+      console.error("Failed to load ezuikit.js bundle", error);
+      return;
+    }
+  }
+
+  player = new PlayerConstructor({
     id: "video-container", // 视频容器ID
     accessToken: accessToken.value,
     url: url.value,
@@ -209,7 +222,7 @@ const init = () => {
 };
 
 onMounted(() => {
-  init();
+  if (!props.importMode) init();
 });
 
 onBeforeUnmount(() => {
@@ -220,6 +233,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="hello-ezuikit-js">
+    <h2>{{ props.importMode ? "ezuikit.js import 示例" : "ezuikit-js 示例" }}</h2>
     <div>
       <div id="video-container" style="height: 400px"></div>
     </div>

@@ -1,17 +1,22 @@
-import React, { useCallback, useEffect, useRef } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { EZUIKitPlayer } from "ezuikit-js";
-import { isMobile } from "./utils";
+import PlayerInputs from "./PlayerInputs";
+import createPlayerOptions from "./playerOptions";
 
-const Player = () => {
+const Player = ({ importMode = false }) => {
   const player = useRef();
+  const [form, setForm] = useState({
+    url: "ezopen://open.ys7.com/BC7799091/1.hd.live",
+    accessToken: "YOUR_ACCESS_TOKEN",
+    staticPath: "",
+    domain: "https://open.ys7.com",
+  });
+  const [isInitialized, setIsInitialized] = useState(false);
+  const [error, setError] = useState("");
 
-  /** @type {React.MutableRefObject<HTMLInputElement>} */
-  const urlRef = useRef();
-  /** @type {React.MutableRefObject<HTMLInputElement>} */
-  const accessTokenRef = useRef();
-  /** @type {React.MutableRefObject<HTMLInputElement>} */
-  const staticPathRef = useRef();
-  const domainRef = useRef();
+  const updateForm = useCallback((name, value) => {
+    setForm((current) => ({ ...current, [name]: value }));
+  }, []);
 
   // 组件卸载时销毁播放器，避免内存泄漏
   useEffect(
@@ -24,11 +29,11 @@ const Player = () => {
     []
   );
 
-  const initPlayer = useCallback(() => {
+  const initPlayer = useCallback(async () => {
     if (document.getElementById("player-container")) {
-      let height = 400;
-      if (isMobile()) {
-        height = (document.documentElement.clientWidth * 9) / 16;
+      if (!form.url.trim() || !form.accessToken.trim()) {
+        setError("请填写播放地址和 Access Token");
+        return;
       }
 
       if (player.current) {
@@ -37,63 +42,23 @@ const Player = () => {
       }
 
       // https://github.com/Ezviz-OpenBiz/EZUIKit-JavaScript-npm?tab=readme-ov-file#%E9%99%84%E5%BD%95-%E5%88%9D%E5%A7%8B%E5%8C%96%E5%8F%82%E6%95%B0%E8%AF%B4%E6%98%8E
-      player.current = new EZUIKitPlayer({
-        id: "player-container",
-        url: urlRef.current.value, // "ezopen://open.ys7.com/BB9480953/1.hd.live",
-        accessToken: accessTokenRef.current.value, // "YOUR_ACCESS_TOKEN",
-        height,
-        template: "pcLive",
-        language: "zh", // zh | en
-        dpr: 2,
-        // quality: 1, // 
-        // isCloudRecord: true, // 如果是云录制的播放需要这个值(8.1.x)是必须的. 8.2.0 开始默认支持云录制，不需要此参数
-        scaleMode: 1, // 默认 0 完全填充窗口，会有拉伸 1: 等比适配 2: 等比完全填充窗口, 超出隐藏 @sine 8.2.0
-        env: {
-          // https://open.ys7.com/help/1772?h=domain
-          // domain默认是 https://open.ys7.com, 如果是私有化部署或海外的环境，请配置对应的domain
-          // The default domain is https://open.ys7.com If it is a private deployment or overseas (outside of China) environment, please configure the corresponding domain
-          domain: domainRef.current.value.trim() || "https://open.ys7.com",
-        },
-        // 日志打印设置
-        loggerOptions: {
-          // player.setLoggerOptions(options)
-          level: "INFO", // INFO LOG  WARN  ERROR
-          name: "ezuikit",
-          showTime: true,
-        },
-        // 视频流的信息回调类型
-        /**
-         * 打开流信息回调，监听 streamInfoCB 事件
-         * 0 : 每次都回调
-         * 1 : 只回调一次
-         * 注意：会影响性能
-         * 默认值 1
-         */
-        streamInfoCBType: 1,
-        staticPath: staticPathRef.current?.value.trim() || undefined, // 如果想使用本地静态资源，请复制根目录下ezuikit_static 到当前目录下， 然后设置该值
-        // v8.1.10
-        // 自定义清晰度 默认 null, 如果有值 sdk 内部不在进行获取, null 默认使用接口获取的清晰度列表, videoLevelList.length === 0 不展示清晰度控件 sdk 内部不在进行获取, videoLevelList.length > 0 展示控件 sdk 内部不在进行获取
-        // videoLevelList: [
-        //   { level: 1, name: "标清", streamTypeIn: 2 }, // 需要保证支持子码流 (streamTypeIn=2)
-        //   { level: 2, name: "高清", streamTypeIn: 1 },
-        // ],
-        // videoLevelList: [
-        //   { level: -1, name: "标清", streamTypeIn: 2 }, // 8.1.17 开始 当 level 的值小于 0时， 不在向设备发送指令，仅根据 streamTypeIn 切换码流 （请保证 streamTypeIn 对应的码流存在）
-        //   { level: -2, name: "高清", streamTypeIn: 1 }, // 8.1.17 开始 当 level 的值小于 0时， 不在向设备发送指令，仅根据 streamTypeIn 切换码流 （请保证 streamTypeIn 对应的码流存在）
-        // ],
-        // 回放列表弹框
-        // recListOptions: null,
-        // 时间选择器
-        // timeOptions: null,
-        recordOptions: {
-          // 是否开启录制水印， 默认开启
-          enabledWatermarkRecord: false,
-        },
-      });
+      try {
+        const PlayerConstructor = importMode
+          ? (await import("ezuikit-js/ezuikit.js")).default.EZUIKitPlayer
+          : EZUIKitPlayer;
+        player.current = new PlayerConstructor(
+          createPlayerOptions({ id: "player-container", form })
+        );
 
-      window.player = player.current;
+        window.player = player.current;
+        setIsInitialized(true);
+        setError("");
+      } catch (initError) {
+        console.error("播放器初始化失败", initError);
+        setError("播放器初始化失败，请检查配置和资源加载");
+      }
     }
-  }, []);
+  }, [form, importMode]);
 
   /** 播放 */
   const handlePlay = useCallback(() => {
@@ -180,67 +145,86 @@ const Player = () => {
     if (player.current) {
       player.current.destroy();
       player.current = null;
+      window.player = null;
     }
+    setIsInitialized(false);
   };
 
   return (
-    <div>
-      <h2>视频模式使用示例：</h2>
-      <div>
-        <div id="player-container"></div>
+    <section className="player-demo">
+      <div className="player-layout">
+        <div className="player-stage">
+          <div className="player-stage-header">
+            <span>设备预览</span>
+            <span className={`player-status${isInitialized ? " is-active" : ""}`}>
+              {isInitialized ? "已初始化" : "未初始化"}
+            </span>
+          </div>
+          <div id="player-container" className="player-screen" />
+        </div>
+
+        <aside className="player-panel">
+          <div className="player-panel-heading">
+            <h2>{importMode ? "Import 播放器" : "播放器配置"}</h2>
+            <p>
+              {importMode
+                ? "通过 ES Module 直接导入 UMD bundle"
+                : "填写播放信息后初始化播放器"}
+            </p>
+            {importMode && (
+              <code className="player-import-code">
+                import("ezuikit-js/ezuikit.js")
+              </code>
+            )}
+          </div>
+          <PlayerInputs values={form} onChange={updateForm} />
+          {error && <p className="player-error" role="alert">{error}</p>}
+
+          <div className="player-actions">
+            <button className="player-button is-primary" onClick={initPlayer}>
+              初始化播放器
+            </button>
+            <div className="player-action-row">
+              <button
+                className="player-button"
+                disabled={!isInitialized}
+                onClick={handlePlay}
+              >
+                播放
+              </button>
+              <button
+                className="player-button"
+                disabled={!isInitialized}
+                onClick={handleStop}
+              >
+                停止
+              </button>
+              <button
+                className="player-button is-danger"
+                disabled={!isInitialized}
+                onClick={handleDestroy}
+              >
+                销毁
+              </button>
+            </div>
+            <details className="player-advanced">
+              <summary>更多操作</summary>
+              <div className="player-action-grid">
+                <button className="player-button" disabled={!isInitialized} onClick={handleOpenSound}>开启声音</button>
+                <button className="player-button" disabled={!isInitialized} onClick={handleCloseSound}>关闭声音</button>
+                <button className="player-button" disabled={!isInitialized} onClick={handleStartSave}>开始录制</button>
+                <button className="player-button" disabled={!isInitialized} onClick={handleStopSave}>停止录制</button>
+                <button className="player-button" disabled={!isInitialized} onClick={handleCapturePicture}>截图</button>
+                <button className="player-button" disabled={!isInitialized} onClick={handleFullscreen}>全屏</button>
+                <button className="player-button" disabled={!isInitialized} onClick={handleGetOSDTime}>获取 OSD 时间</button>
+                <button className="player-button" disabled={!isInitialized} onClick={handleStartTalk}>开始对讲</button>
+                <button className="player-button" disabled={!isInitialized} onClick={handleStopTalk}>结束对讲</button>
+              </div>
+            </details>
+          </div>
+        </aside>
       </div>
-      <div>
-        url:{" "}
-        <input
-          type="text"
-          ref={urlRef}
-          style={{ width: 500 }}
-          defaultValue="ezopen://open.ys7.com/BC7799091/1.hd.live"
-        />
-      </div>
-      <div>
-        accessToken:
-        <input
-          type="text"
-          ref={accessTokenRef}
-          style={{ width: 500 }}
-          defaultValue="YOUR_ACCESS_TOKEN"
-        />
-      </div>
-      <div>
-        staticPath:
-        <input
-          type="text"
-          ref={staticPathRef}
-          style={{ width: 500 }}
-          defaultValue=""
-        />
-      </div>
-      <div>
-        domain:
-        <input
-          type="text"
-          ref={domainRef}
-          style={{ width: 500 }}
-          defaultValue="https://open.ys7.com"
-        />
-      </div>
-      <div>
-        <button onClick={initPlayer}>init</button>
-        <button onClick={handleStop}>stop</button>
-        <button onClick={handlePlay}>play</button>
-        <button onClick={handleOpenSound}>openSound</button>
-        <button onClick={handleCloseSound}>closeSound</button>
-        <button onClick={handleStartSave}>startSave</button>
-        <button onClick={handleStopSave}>stopSave</button>
-        <button onClick={handleCapturePicture}>capturePicture</button>
-        <button onClick={handleFullscreen}>fullscreen</button>
-        <button onClick={handleGetOSDTime}>getOSDTime</button>
-        <button onClick={handleStartTalk}>startTalk</button>
-        <button onClick={handleStopTalk}>stopTalk</button>
-        <button onClick={handleDestroy}>destroy</button>
-      </div>
-    </div>
+    </section>
   );
 };
 

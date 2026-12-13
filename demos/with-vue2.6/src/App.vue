@@ -1,5 +1,10 @@
 <template>
   <div id="app">
+    <nav>
+      <router-link to="/">原有示例</router-link>
+      <router-link to="/multi">多屏实例</router-link>
+      <router-link to="/import">import 示例</router-link>
+    </nav>
     <router-view></router-view>
   </div>
 </template>

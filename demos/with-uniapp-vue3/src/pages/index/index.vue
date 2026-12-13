@@ -2,6 +2,7 @@
   <view class="content">
     <Player />
     <button class="title" @click="gotoWebview">webview</button>
+    <button class="title" @click="gotoImport">ezuikit.js import 示例</button>
   </view>
 </template>
 
@@ -12,6 +13,12 @@ import Player from "../../components/Player.vue";
 const gotoWebview = () => {
   uni.navigateTo({
     url: '/pages/webview/index'
+  });
+};
+
+const gotoImport = () => {
+  uni.navigateTo({
+    url: '/pages/import/index'
   });
 };
 

@@ -1,6 +1,7 @@
 <template>
 	<view class="content">
         <Player />
+        <button @click="openImportExample">ezuikit.js import 示例</button>
 	</view>
 </template>
 
@@ -21,7 +22,11 @@
 
 		},
 		methods: {
-
+			openImportExample() {
+				uni.navigateTo({
+					url: '/pages/import/index'
+				});
+			}
 		}
 	});
 </script>
