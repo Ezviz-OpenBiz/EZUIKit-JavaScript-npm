@@ -1,6 +1,4 @@
 <script setup lang="ts">
-// This starter template is using Vue 3 <script setup> SFCs
-// Check out https://vuejs.org/api/sfc-script-setup.html#script-setup
 import { defineAsyncComponent, ref } from "vue";
 import Player from "./components/Player.vue";
 
@@ -9,10 +7,39 @@ const showImportExample = ref(false);
 </script>
 
 <template>
-    <button @click="showImportExample = false">原有示例</button>
-    <button @click="showImportExample = true">import 示例</button>
-    <Player v-if="!showImportExample" />
-    <ImportPlayer v-else />
+  <div class="app-shell">
+    <header class="app-header">
+      <div>
+        <p class="app-eyebrow">EZVIZ · EZUIKit</p>
+        <h1>播放器示例</h1>
+        <p class="app-description">选择一种集成方式开始体验</p>
+      </div>
+      <nav class="demo-tabs" aria-label="播放器集成方式">
+        <button
+          class="demo-tab"
+          :class="{ 'is-active': !showImportExample }"
+          :aria-pressed="!showImportExample"
+          type="button"
+          @click="showImportExample = false"
+        >
+          ezuikit-js
+        </button>
+        <button
+          class="demo-tab"
+          :class="{ 'is-active': showImportExample }"
+          :aria-pressed="showImportExample"
+          type="button"
+          @click="showImportExample = true"
+        >
+          ezuikit.js import
+        </button>
+      </nav>
+    </header>
+    <main class="app-content">
+      <Player v-if="!showImportExample" />
+      <ImportPlayer v-else />
+    </main>
+  </div>
 </template>
 
 <style scoped>

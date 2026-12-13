@@ -1,36 +1,83 @@
 <template>
-  <div class="player-box">
-    <h2>{{ importMode ? "ezuikit.js import 示例" : "ezuikit-js 示例" }}</h2>
-    <div>
-      <div id="video-container" style="height: 400px"></div>
-      <div style="display: flex; justify-content: center;">
-        <div style="width: 500px; display: flex; flex-direction: column;">
-          <div style="display: flex;">url: <input placeholder="url" :value="url" style="width: 450px;" @input="event => url = event.target.value"/></div>
-          <div style="display: flex;">accessToken: <input placeholder="accessToken" :value="accessToken" style="width: 450px;" @input="event => accessToken = event.target.value"/></div>
-          <div style="display: flex;">template: <input placeholder="template" :value="template" style="width: 450px;" @input="event => template = event.target.value"/></div>
-          <div style="display: flex;">width: <input placeholder="width" :value="width" style="width: 450px;" @input="event => width = event.target.value"/></div>
-          <div style="display: flex;">height: <input placeholder="height" :value="height" style="width: 450px;" @input="event => height = event.target.value"/></div>
-          <div style="display: flex;">staticPath: <input placeholder="staticPath" :value="staticPath" style="width: 450px;" @input="event => staticPath = event.target.value"/></div>
-          <div style="display: flex;">domain: <input placeholder="domain" :value="domain" style="width: 450px;" @input="event => domain = event.target.value"/></div>
+  <section class="player-demo">
+    <div class="player-layout">
+      <div class="player-stage">
+        <div class="player-stage-header">
+          <span>设备预览</span>
+          <span class="player-status" :class="{ 'is-active': isInitialized }">
+            {{ isInitialized ? "已初始化" : "未初始化" }}
+          </span>
         </div>
+        <div id="video-container" class="player-screen"></div>
       </div>
+      <aside class="player-panel">
+        <div class="player-panel-heading">
+          <div class="player-title-row">
+            <h2>{{ importMode ? "Import 播放器" : "播放器配置" }}</h2>
+            <span class="player-mode-badge">{{ importMode ? "ES Module" : "NPM" }}</span>
+          </div>
+          <p>填写播放信息后初始化播放器</p>
+          <code v-if="importMode" class="player-import-code">
+            import("ezuikit-js/ezuikit.js")
+          </code>
+        </div>
+        <div class="player-form">
+          <label class="player-field" for="player-url">
+            <span class="player-field-label">播放地址</span>
+            <input id="player-url" v-model="url" class="player-input" placeholder="请输入 EZOPEN 或 HLS 地址" />
+          </label>
+          <label class="player-field" for="player-token">
+            <span class="player-field-label">Access Token</span>
+            <input id="player-token" v-model="accessToken" class="player-input" placeholder="请输入 accessToken" />
+          </label>
+          <label class="player-field" for="player-template">
+            <span class="player-field-label">播放器模板</span>
+            <input id="player-template" v-model="template" class="player-input" placeholder="例如 pcLive" />
+          </label>
+          <div class="player-field-row">
+            <label class="player-field" for="player-width">
+              <span class="player-field-label">宽度</span>
+              <input id="player-width" v-model="width" class="player-input" placeholder="100%" />
+            </label>
+            <label class="player-field" for="player-height">
+              <span class="player-field-label">高度</span>
+              <input id="player-height" v-model.number="height" class="player-input" type="number" min="1" />
+            </label>
+          </div>
+          <label class="player-field" for="player-static-path">
+            <span class="player-field-label">静态资源路径</span>
+            <input id="player-static-path" v-model="staticPath" class="player-input" placeholder="留空时使用默认 CDN 资源" />
+          </label>
+          <label class="player-field" for="player-domain">
+            <span class="player-field-label">服务域名</span>
+            <input id="player-domain" v-model="domain" class="player-input" placeholder="https://open.ys7.com" />
+          </label>
+        </div>
+        <div class="player-actions">
+          <button class="player-button is-primary" type="button" @click="init">初始化播放器</button>
+          <div class="player-action-row">
+            <button class="player-button" type="button" :disabled="!isInitialized" @click="play">播放</button>
+            <button class="player-button" type="button" :disabled="!isInitialized" @click="stop">停止</button>
+            <button class="player-button is-danger" type="button" :disabled="!isInitialized" @click="destroy">销毁</button>
+          </div>
+          <details class="player-advanced">
+            <summary>更多操作</summary>
+            <div class="player-action-grid">
+              <button class="player-button" type="button" :disabled="!isInitialized" @click="openSound">开启声音</button>
+              <button class="player-button" type="button" :disabled="!isInitialized" @click="closeSound">关闭声音</button>
+              <button class="player-button" type="button" :disabled="!isInitialized" @click="startSave">开始录制</button>
+              <button class="player-button" type="button" :disabled="!isInitialized" @click="stopSave">停止录制</button>
+              <button class="player-button" type="button" :disabled="!isInitialized" @click="capturePicture">截图</button>
+              <button class="player-button" type="button" :disabled="!isInitialized" @click="fullscreen">全屏</button>
+              <button class="player-button" type="button" :disabled="!isInitialized" @click="getOSDTime">获取 OSD 时间</button>
+              <button class="player-button" type="button" :disabled="!isInitialized" @click="startTalk">开始对讲</button>
+              <button class="player-button" type="button" :disabled="!isInitialized" @click="stopTalk">结束对讲</button>
+            </div>
+          </details>
+        </div>
+      </aside>
     </div>
-    <div>
-      <button v-on:click="init">init</button>
-      <button v-on:click="stop">stop</button>
-      <button v-on:click="play">play</button>
-      <button v-on:click="openSound">openSound</button>
-      <button v-on:click="closeSound">closeSound</button>
-      <button v-on:click="startSave">startSave</button>
-      <button v-on:click="stopSave">stopSave</button>
-      <button v-on:click="capturePicture">capturePicture</button>
-      <button v-on:click="fullscreen">fullscreen</button>
-      <button v-on:click="getOSDTime">getOSDTime</button>
-      <button v-on:click="startTalk">startTalk</button>
-      <button v-on:click="stopTalk">stopTalk</button>
-      <button v-on:click="destroy">destroy</button>
-    </div>
-  </div>
+  </section>
 </template>
 
 <script>
@@ -55,6 +102,7 @@ export default {
       height: 400,
       staticPath: "",
       domain: "https://open.ys7.com",
+      isInitialized: false,
     };
   },
   mounted() {
@@ -66,6 +114,7 @@ export default {
       player.destroy();
       player = null;
     }
+    this.isInitialized = false;
   },
   methods: {
     async init() {
@@ -182,6 +231,7 @@ export default {
       });
 
       window.player = player;
+      this.isInitialized = true;
     },
     play() {
       if (player) {

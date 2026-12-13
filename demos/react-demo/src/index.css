@@ -86,6 +86,12 @@ code {
   color: #fff;
 }
 
+.demo-tab:focus-visible,
+.player-button:focus-visible {
+  outline: 3px solid rgb(59 130 246 / 45%);
+  outline-offset: 2px;
+}
+
 .app-content {
   min-width: 0;
 }
@@ -113,6 +119,7 @@ code {
 
 .player-stage,
 .player-panel {
+  min-width: 0;
   overflow: hidden;
   border: 1px solid #e2e8f0;
   border-radius: 16px;
