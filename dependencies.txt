@@ -34,23 +34,12 @@ THE SOFTWARE.
 ---
 
 Name: @ezuikit/player-theme
-Version: 3.1.8-beta.3
+Version: 3.2.1-beta.2
 License: MIT
 Private: false
 Description: player theme
 Repository: git+https://github.com/Ezviz-OpenBiz/EZUIKit-player-theme.git
 Homepage: https://github.com/Ezviz-OpenBiz/EZUIKit-player-theme#readme
-Author: Ezviz-OpenBiz
-
----
-
-Name: @ezuikit/control-aichat
-Version: 0.1.1-beta.1
-License: null
-Private: false
-Description: AI video search chat control
-Repository: git+https://github.com/Ezviz-OpenBiz/EZUIKit-player-controls.git
-Homepage: https://github.com/Ezviz-OpenBiz/EZUIKit-player-controls#readme
 Author: Ezviz-OpenBiz
 
 ---
@@ -136,10 +125,65 @@ Author: Ezviz-OpenBiz
 ---
 
 Name: @ezuikit/control-ptz
-Version: 2.0.0-beta.1
+Version: 2.0.0-beta.4
 License: null
 Private: false
 Description: ptz control for ezviz
+Repository: git+https://github.com/Ezviz-OpenBiz/EZUIKit-player-controls.git
+Homepage: https://github.com/Ezviz-OpenBiz/EZUIKit-player-controls#readme
+Author: Ezviz-OpenBiz
+
+---
+
+Name: @ezuikit/control-core
+Version: 0.0.1-beta.2
+License: MIT
+Private: false
+Description: shared core for ezuikit controls: options, i18n, logger, device & token
+Repository: git+https://github.com/Ezviz-OpenBiz/EZUIKit-player-controls.git
+Homepage: https://github.com/Ezviz-OpenBiz/EZUIKit-player-controls#readme
+Author: Ezviz-OpenBiz
+
+---
+
+Name: @ezuikit/control-drawer
+Version: 0.0.3
+License: MIT
+Private: false
+Description: drawer layout control for ezviz
+Repository: git+https://github.com/Ezviz-OpenBiz/EZUIKit-player-controls.git
+Homepage: https://github.com/Ezviz-OpenBiz/EZUIKit-player-controls#readme
+Author: Ezviz-OpenBiz
+
+---
+
+Name: @ezuikit/control-message
+Version: 0.0.2
+License: MIT
+Private: false
+Description: message / toast notification control for ezviz
+Repository: git+https://github.com/Ezviz-OpenBiz/EZUIKit-player-controls.git
+Homepage: https://github.com/Ezviz-OpenBiz/EZUIKit-player-controls#readme
+Author: Ezviz-OpenBiz
+
+---
+
+Name: @ezuikit/control-broadcast
+Version: 1.0.0-beta.5
+License: null
+Private: false
+Description: broadcast voice control
+Repository: git+https://github.com/Ezviz-OpenBiz/EZUIKit-player-controls.git
+Homepage: https://github.com/Ezviz-OpenBiz/EZUIKit-player-controls#readme
+Author: Ezviz-OpenBiz
+
+---
+
+Name: @ezuikit/control-aichat
+Version: 0.1.1-beta.1
+License: null
+Private: false
+Description: AI video search chat control
 Repository: git+https://github.com/Ezviz-OpenBiz/EZUIKit-player-controls.git
 Homepage: https://github.com/Ezviz-OpenBiz/EZUIKit-player-controls#readme
 Author: Ezviz-OpenBiz
@@ -252,17 +296,6 @@ Version: 0.1.1
 License: null
 Private: false
 Description: talk
-Repository: git+https://github.com/Ezviz-OpenBiz/EZUIKit-player-controls.git
-Homepage: https://github.com/Ezviz-OpenBiz/EZUIKit-player-controls#readme
-Author: Ezviz-OpenBiz
-
----
-
-Name: @ezuikit/control-broadcast
-Version: 0.1.1-beta.1
-License: null
-Private: false
-Description: broadcast voice control
 Repository: git+https://github.com/Ezviz-OpenBiz/EZUIKit-player-controls.git
 Homepage: https://github.com/Ezviz-OpenBiz/EZUIKit-player-controls#readme
 Author: Ezviz-OpenBiz
@@ -485,7 +518,7 @@ SOFTWARE.
 ---
 
 Name: @ezuikit/player-plugin-record
-Version: 9.2.0-beta.1
+Version: 9.3.1
 License: MIT
 Private: false
 Description: 萤石码流本地录制插件
@@ -496,7 +529,7 @@ Author: Ezviz-OpenBiz
 ---
 
 Name: @ezuikit/player-ezopen
-Version: 9.0.10-alpha.4
+Version: 9.3.1-beta.3
 License: MIT
 Private: false
 Description: 萤石ezopne协议播放器

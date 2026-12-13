@@ -33,7 +33,7 @@ ezopen://open.ys7.com/${设备序列号}/{通道号}.hd.live<br/>
 </td><td>Y</td></tr>
 
 <tr><td>token</td><td>Object</td><td>小权限 token <a href="https://open.ys7.com/help/4293" target="_blank">https://open.ys7.com/help/4293</a> , 备注：accessToken 和 token 二选一，优先 accessToken</td><td>N</td></tr>
-<tr><td>muted</td><td>boolean</td><td>是否默认静音，默认 false  (v9.0.25 及以上支持)</td><td>N</td></tr>
+<tr><td>muted</td><td>boolean</td><td>是否默认静音，默认 false  (v9.x 及以上支持)</td><td>N</td></tr>
 <tr><td>width</td><td>int</td><td>视频宽度，默认值为容器容器DOM宽度    </td><td>Y</td></tr>
 <tr><td>height</td><td>int</td><td>视频高度，默认值为容器容器DOM高度</td><td>Y</td></tr>
 <tr><td>staticPath</td><td>string</td><td>设置静态资源地址, 自定义可以自行下载 `ezuikit_static`放置在自己的服务器下， 设置 {staticPath: "/ezuikit_static"} </td><td>N</td></tr>
@@ -78,4 +78,6 @@ themeData将主题数据本地化，设置本地数据，需要删除template参
 <tr><td>decoderType</td><td> auto | v1 | v3</td><td>指定解码类型，(v1: 软解， v3: 硬件)， 默认 auto</td><td>N</td></tr>
 <tr><td>speedOptions</td><td><a href="./theme-docs/speedOptions.md" target="_blank">Object</a></td><td>自定义倍速列表  (v8.2.4 及以上支持)</td><td>N</td></tr>
 <tr><td>forceStreamSwitch</td><td>boolean</td><td>不支持子码流  (v9.0.25 及以上支持)， 默认 true</td><td>N</td></tr>
+<tr><td>dblClickFullscreen</td><td>boolean</td><td>双击全屏  (v8.x 及以上支持)， 默认 true</td><td>N</td></tr>
+<tr><td>scaleMode</td><td>0 | 1 | 2</td><td>画面填充模式 (0: 画面完全填充canvas区域,画面会被拉伸; 1: 画面做等比缩放后,高或宽对齐canvas区域,画面不被拉伸,但有黑边; 2: 视频画面做等比缩放后,完全填充canvas区域,画面不被拉伸,没有黑边,但画面显示不全 ) (v8.x 及以上支持)， 默认 0, 推荐 1</td><td>N</td></tr>
 </table>
