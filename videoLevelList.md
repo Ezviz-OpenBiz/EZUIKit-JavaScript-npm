@@ -18,8 +18,6 @@ interface VideoLevel{
     name: string,
     /** 1: 主码流, 2: 子码流 （仅支持这两种）*/
     streamTypeIn: 1 | 2 
-    /** 如果 type === 'compatible' 代表兼容模式，兼容模式下 streamTypeIn 默认为 1， 因为 */
-    type?: 'compatible' | undefined,
 }
 ```
 
