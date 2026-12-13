@@ -152,12 +152,10 @@ export const VIDEO_LEVEL = [
   {
     level: 1, // 8.1.17 开始 当 level 的值小于 0时， 不在向设备发送指令，仅根据 streamTypeIn 切换码流 （请保证 streamTypeIn 对应的码流存在）
     streamTypeIn: 1, //  1-主码流，2-子码流
-    type: 'compatible',
   },
   {
     level: 2, // 8.1.17 开始 当 level 的值小于 0时， 不在向设备发送指令，仅根据 streamTypeIn 切换码流 （请保证 streamTypeIn 对应的码流存在）
     streamTypeIn: 1, //  1-主码流，2-子码流
-    type: 'compatible',
   },
 ];
 ```
