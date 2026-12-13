@@ -80,4 +80,5 @@ themeData将主题数据本地化，设置本地数据，需要删除template参
 <tr><td>forceStreamSwitch</td><td>boolean</td><td>不支持子码流  (v9.0.25 及以上支持)， 默认 true</td><td>N</td></tr>
 <tr><td>dblClickFullscreen</td><td>boolean</td><td>双击全屏  (v8.x 及以上支持)， 默认 true</td><td>N</td></tr>
 <tr><td>scaleMode</td><td>0 | 1 | 2</td><td>画面填充模式 (0: 画面完全填充canvas区域,画面会被拉伸; 1: 画面做等比缩放后,高或宽对齐canvas区域,画面不被拉伸,但有黑边; 2: 视频画面做等比缩放后,完全填充canvas区域,画面不被拉伸,没有黑边,但画面显示不全 ) (v8.x 及以上支持)， 默认 0, 推荐 1</td><td>N</td></tr>
+<tr><td>closeResolutionRender</td><td>boolean</td><td>关闭分辨率渲染  (v9.0.27 及以上支持)， 默认 false, 不推荐</td><td>N</td></tr>
 </table>
