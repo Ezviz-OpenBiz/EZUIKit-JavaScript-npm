@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       ezuikit-js:
-        specifier: 9.0.28-beta.1
-        version: 9.0.28-beta.1
+        specifier: 9.0.28
+        version: 9.0.28
       react:
         specifier: ^17
         version: 17.0.2
@@ -2545,8 +2545,8 @@ packages:
     resolution: {integrity: sha512-Bdcs4+3qlpVlx2NRn6fgX2Ue2/gGRaPeawebgclM0ERSCqDpA+owF1fdPwjJUTAJWMTuAaxjDf+hzb0/4eKvvw==}
     engines: {node: '>= 0.10.0'}
 
-  ezuikit-js@9.0.28-beta.1:
-    resolution: {integrity: sha512-ZhXtwlhjKQy83MqYUO82rW3ntULnH5feKXgipiIDHEHRDQj1eyJil/JJYeu2Ri5SxrRKerqTJEeQvF2C7SlC8Q==}
+  ezuikit-js@9.0.28:
+    resolution: {integrity: sha512-STccjMbCPy3KbhqU+VLEHOROaUreVMmF0+zde5XFv2CXhCeead7ppdfJ9Ba/QjszcrXrNZ2y6dRYi+xFT1gu+w==}
 
   fast-deep-equal@3.1.3:
     resolution: {integrity: sha512-f3qQ9oQy9j2AhBe/H9VC91wLmKBCCU/gDOnKNAYG5hswO7BLKj09Hc5HYNz9cGI++xlpDCIgDaitVs03ATR84Q==}
@@ -8658,7 +8658,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  ezuikit-js@9.0.28-beta.1:
+  ezuikit-js@9.0.28:
     dependencies:
       '@ezuikit/player-ezopen': 9.3.1-beta.3
       '@ezuikit/utils-collect': 0.1.1

@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       ezuikit-js:
-        specifier: 9.0.28-beta.1
-        version: 9.0.28-beta.1
+        specifier: 9.0.28
+        version: 9.0.28
       next:
         specifier: '15'
         version: 15.5.29(@types/node@20.19.43)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -937,8 +937,8 @@ packages:
   eventemitter3@5.0.4:
     resolution: {integrity: sha512-mlsTRyGaPBjPedk6Bvw+aqbsXDtoAyAzm5MO7JgU+yVRyMQ5O8bD4Kcci7BS85f93veegeCPkL8R4GLClnjLFw==}
 
-  ezuikit-js@9.0.28-beta.1:
-    resolution: {integrity: sha512-ZhXtwlhjKQy83MqYUO82rW3ntULnH5feKXgipiIDHEHRDQj1eyJil/JJYeu2Ri5SxrRKerqTJEeQvF2C7SlC8Q==}
+  ezuikit-js@9.0.28:
+    resolution: {integrity: sha512-STccjMbCPy3KbhqU+VLEHOROaUreVMmF0+zde5XFv2CXhCeead7ppdfJ9Ba/QjszcrXrNZ2y6dRYi+xFT1gu+w==}
 
   fast-deep-equal@3.1.3:
     resolution: {integrity: sha512-f3qQ9oQy9j2AhBe/H9VC91wLmKBCCU/gDOnKNAYG5hswO7BLKj09Hc5HYNz9cGI++xlpDCIgDaitVs03ATR84Q==}
@@ -2854,7 +2854,7 @@ snapshots:
 
   eventemitter3@5.0.4: {}
 
-  ezuikit-js@9.0.28-beta.1:
+  ezuikit-js@9.0.28:
     dependencies:
       '@ezuikit/player-ezopen': 9.3.1-beta.3
       '@ezuikit/utils-collect': 0.1.1

@@ -2886,10 +2886,10 @@ exsolve@^1.0.7:
   resolved "https://registry.yarnpkg.com/exsolve/-/exsolve-1.0.7.tgz#3b74e4c7ca5c5f9a19c3626ca857309fa99f9e9e"
   integrity sha512-VO5fQUzZtI6C+vx4w/4BWJpg3s/5l+6pRQEHzFRM8WFi4XffSP1Z+4qi7GbjWbvRQEbdIco5mIMq+zX4rPuLrw==
 
-ezuikit-js@9.0.28-beta.1:
-  version "9.0.28-beta.1"
-  resolved "https://registry.yarnpkg.com/ezuikit-js/-/ezuikit-js-9.0.28-beta.1.tgz#46a1bc56906735214f22a608c9c212bb1a785e18"
-  integrity sha512-ZhXtwlhjKQy83MqYUO82rW3ntULnH5feKXgipiIDHEHRDQj1eyJil/JJYeu2Ri5SxrRKerqTJEeQvF2C7SlC8Q==
+ezuikit-js@9.0.28:
+  version "9.0.28"
+  resolved "https://registry.yarnpkg.com/ezuikit-js/-/ezuikit-js-9.0.28.tgz#cc322ebc2a71cdb8dd450552abac0f779d9d55d5"
+  integrity sha512-STccjMbCPy3KbhqU+VLEHOROaUreVMmF0+zde5XFv2CXhCeead7ppdfJ9Ba/QjszcrXrNZ2y6dRYi+xFT1gu+w==
   dependencies:
     "@ezuikit/player-ezopen" "9.3.1-beta.3"
     "@ezuikit/utils-collect" "0.1.1"

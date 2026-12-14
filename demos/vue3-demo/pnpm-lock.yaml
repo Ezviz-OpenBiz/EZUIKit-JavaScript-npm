@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       ezuikit-js:
-        specifier: 9.0.28-beta.1
-        version: 9.0.28-beta.1
+        specifier: 9.0.28
+        version: 9.0.28
       vue:
         specifier: 3.4.37
         version: 3.4.37(typescript@5.9.3)
@@ -497,8 +497,8 @@ packages:
   eventemitter3@5.0.4:
     resolution: {integrity: sha512-mlsTRyGaPBjPedk6Bvw+aqbsXDtoAyAzm5MO7JgU+yVRyMQ5O8bD4Kcci7BS85f93veegeCPkL8R4GLClnjLFw==}
 
-  ezuikit-js@9.0.28-beta.1:
-    resolution: {integrity: sha512-ZhXtwlhjKQy83MqYUO82rW3ntULnH5feKXgipiIDHEHRDQj1eyJil/JJYeu2Ri5SxrRKerqTJEeQvF2C7SlC8Q==}
+  ezuikit-js@9.0.28:
+    resolution: {integrity: sha512-STccjMbCPy3KbhqU+VLEHOROaUreVMmF0+zde5XFv2CXhCeead7ppdfJ9Ba/QjszcrXrNZ2y6dRYi+xFT1gu+w==}
 
   fetch-blob@3.2.0:
     resolution: {integrity: sha512-7yAQpD2UMJzLi1Dqv7qFYnPbaPx7ZfFK6PiIxQ4PfkGPyNyl2Ugx+a/umUonmKqjhM4DnfbMvdX6otXq83soQQ==}
@@ -1042,7 +1042,7 @@ snapshots:
 
   eventemitter3@5.0.4: {}
 
-  ezuikit-js@9.0.28-beta.1:
+  ezuikit-js@9.0.28:
     dependencies:
       '@ezuikit/player-ezopen': 9.3.1-beta.3
       '@ezuikit/utils-collect': 0.1.1
