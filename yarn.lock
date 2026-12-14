@@ -2,35 +2,28 @@
 # yarn lockfile v1
 
 
-"@ezuikit/control-aichat@0.1.1-beta.1":
-  version "0.1.1-beta.1"
-  resolved "https://registry.yarnpkg.com/@ezuikit/control-aichat/-/control-aichat-0.1.1-beta.1.tgz#41c980cab7e879092c8f5793184b7438596daf83"
-  integrity sha512-vj5u4QnxGIbeVN1kIyDTifV1gFUTd4Pnz5JeAA8OlYexY0FcHCaKNarXDIBFVJwppAxdkrXMW6AuAlURr2lfUw==
+"@ezuikit/player-ezopen@9.3.1-beta.3":
+  version "9.3.1-beta.3"
+  resolved "https://registry.yarnpkg.com/@ezuikit/player-ezopen/-/player-ezopen-9.3.1-beta.3.tgz#44f7e4fa27d3288071172d1ed2e73d95ade7223e"
+  integrity sha512-UyThZBKqRat7E2MnXm2dwLiUtIpKMl6ko6yfTjqpBlsM4MPJGhKtjqKWYUlYXOxfwUXZ4FUS+ZDTWObJ9npg/Q==
   dependencies:
-    "@ezuikit/utils-i18n" "^2.0.1"
-
-"@ezuikit/player-ezopen@9.2.0-beta.6":
-  version "9.2.0-beta.6"
-  resolved "https://registry.yarnpkg.com/@ezuikit/player-ezopen/-/player-ezopen-9.2.0-beta.6.tgz#f1d890c74c77a72859b7f0344388108afe716eb3"
-  integrity sha512-jfhio+4D1yUu2258sbIwTJzQ17uH/gpbOhdTXgG5AEbEkmq9rMTTPc/4fwEe4uCQqxpKgV5Lbz0cS027TrLsUg==
-  dependencies:
-    "@ezuikit/player-plugin-record" "9.3.0-beta.1"
+    "@ezuikit/player-plugin-record" "9.3.1"
     "@ezuikit/utils-i18n" "^2.0.1"
     "@ezuikit/utils-logger" "^2.1.0"
     "@ezuikit/utils-service" "2.0.0"
-    "@ezuikit/utils-tools" "^2.0.9"
+    "@ezuikit/utils-tools" "^2.0.13"
     dayjs "^1.11.10"
     deepmerge "^4.3.1"
     eventemitter3 "^5.0.1"
     screenfull "^5.2.0"
     ua-parser-js "1.0.37"
 
-"@ezuikit/player-plugin-record@9.3.0-beta.1":
-  version "9.3.0-beta.1"
-  resolved "https://registry.yarnpkg.com/@ezuikit/player-plugin-record/-/player-plugin-record-9.3.0-beta.1.tgz#7c7b7103c1a69d7535210a03ac936eea1108d3d6"
-  integrity sha512-qkzwxuwT4UyyYs9dI2d3PbTsYhHRpyWrZtI4T/npbKU740muwoRPpehT1o5WBPyln1CHSTwjM87GmIEx5b5EIQ==
+"@ezuikit/player-plugin-record@9.3.1":
+  version "9.3.1"
+  resolved "https://registry.yarnpkg.com/@ezuikit/player-plugin-record/-/player-plugin-record-9.3.1.tgz#092a802ad95556ed2bb9d9b57829944f0eafd978"
+  integrity sha512-nOR7LXHYcBlQVfb6QaMcJ1lCxZfWglT4zMiYjNjt8tV7V0rlAo5/cirnkNOHoDIdkX93jD2FdYNYPCuTDu4cTw==
   dependencies:
-    "@ezuikit/utils-tools" "^2.0.7"
+    "@ezuikit/utils-tools" "^2.0.13"
 
 "@ezuikit/utils-collect@0.1.1":
   version "0.1.1"
@@ -56,12 +49,12 @@
   dependencies:
     "@ezuikit/utils-tools" "^2.0.5"
 
-"@ezuikit/utils-tools@2.0.9", "@ezuikit/utils-tools@^2.0.9":
-  version "2.0.9"
-  resolved "https://registry.yarnpkg.com/@ezuikit/utils-tools/-/utils-tools-2.0.9.tgz#17689c11b768da53ed426e7674bc823f2927badb"
-  integrity sha512-GokUQiYNHG8cJkqU4OAJD2Dm3pXiFHvlYTYm+aw3HMTAdeERSpAgGQuWX6PHhy9GaaOiZunC5c1oRfQPnZfyfQ==
+"@ezuikit/utils-tools@2.0.13", "@ezuikit/utils-tools@^2.0.13":
+  version "2.0.13"
+  resolved "https://registry.yarnpkg.com/@ezuikit/utils-tools/-/utils-tools-2.0.13.tgz#5b3d55557d9558ed792c6fd341c9183fa71760de"
+  integrity sha512-CJfZO/aPToj40tpfyGnGhgmK82YP6RfkQ7tMXdNce5WTMuFatJZ8uAI7SqJnD2sZPJ8D/GiGdnbbBGE1CAIONg==
 
-"@ezuikit/utils-tools@^2.0.5", "@ezuikit/utils-tools@^2.0.7":
+"@ezuikit/utils-tools@^2.0.5":
   version "2.0.7"
   resolved "https://registry.yarnpkg.com/@ezuikit/utils-tools/-/utils-tools-2.0.7.tgz#96053009c89a894242deda4e1bd2bfed9c229603"
   integrity sha512-phxKRP17FunG0cwLLK951V18x96EzwO5XSfZ+FfI4jv8agbujV5HtY709lpXM0H5j4XC7pZryT70wjdRFASQgA==
