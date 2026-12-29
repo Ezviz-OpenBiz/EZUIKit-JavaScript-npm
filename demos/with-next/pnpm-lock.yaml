@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       ezuikit-js:
-        specifier: 9.0.28
-        version: 9.0.28
+        specifier: 9.0.29
+        version: 9.0.29
       next:
         specifier: '15'
         version: 15.5.29(@types/node@20.19.43)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -76,8 +76,8 @@ packages:
     resolution: {integrity: sha512-d9zaMRSTIKDLhctzH12MtXvJKSSUhaHcjV+2Z+GK+EEY7XKpP5yR4x+N3TAcHTcu963nIr+TMcCb4DBCYX1z6Q==}
     engines: {node: ^12.22.0 || ^14.17.0 || >=16.0.0}
 
-  '@ezuikit/player-ezopen@9.3.1-beta.3':
-    resolution: {integrity: sha512-UyThZBKqRat7E2MnXm2dwLiUtIpKMl6ko6yfTjqpBlsM4MPJGhKtjqKWYUlYXOxfwUXZ4FUS+ZDTWObJ9npg/Q==}
+  '@ezuikit/player-ezopen@9.4.0-beta.1':
+    resolution: {integrity: sha512-5YjU+wMn/fHA3uLrKAY1bpJVUUdyEMqzw3G/ZiScOTckExSg9TgU9eAiwVFMVu+Ww/eegKlOjD5Ny6IlfRfJOQ==}
 
   '@ezuikit/player-plugin-record@9.3.1':
     resolution: {integrity: sha512-nOR7LXHYcBlQVfb6QaMcJ1lCxZfWglT4zMiYjNjt8tV7V0rlAo5/cirnkNOHoDIdkX93jD2FdYNYPCuTDu4cTw==}
@@ -94,8 +94,8 @@ packages:
   '@ezuikit/utils-service@2.0.0':
     resolution: {integrity: sha512-CBCPMw3uwd/vCh/YS+fZPMJrmg0LmCPO5bVkAon6VxjJJxwpVNcVb15sNbZyGR52JYt3wq7UEhnqHMprHnCSEA==}
 
-  '@ezuikit/utils-tools@2.0.13':
-    resolution: {integrity: sha512-CJfZO/aPToj40tpfyGnGhgmK82YP6RfkQ7tMXdNce5WTMuFatJZ8uAI7SqJnD2sZPJ8D/GiGdnbbBGE1CAIONg==}
+  '@ezuikit/utils-tools@2.0.14':
+    resolution: {integrity: sha512-oyYXA5PtdLuSyttquLPdCVoD6LfYdkomeF24s4ZHiOdQ1er3JkGXADDsG6ti7G8LUGoofoXJoPSTK3/3NQqwDA==}
 
   '@humanwhocodes/config-array@0.13.0':
     resolution: {integrity: sha512-DZLEEqFWQFiyK6h5YIeynKx7JlvCYWL0cImfSRXZ9l4Sg2efkFGTuFf6vzXjK1cq6IYkU+Eg/JizXw+TD2vRNw==}
@@ -937,8 +937,8 @@ packages:
   eventemitter3@5.0.4:
     resolution: {integrity: sha512-mlsTRyGaPBjPedk6Bvw+aqbsXDtoAyAzm5MO7JgU+yVRyMQ5O8bD4Kcci7BS85f93veegeCPkL8R4GLClnjLFw==}
 
-  ezuikit-js@9.0.28:
-    resolution: {integrity: sha512-STccjMbCPy3KbhqU+VLEHOROaUreVMmF0+zde5XFv2CXhCeead7ppdfJ9Ba/QjszcrXrNZ2y6dRYi+xFT1gu+w==}
+  ezuikit-js@9.0.29:
+    resolution: {integrity: sha512-obX+7IdXSnaqw/k3pq7EeTV+65h0euG6PBoGwe0xWjrgYxQMHAPYH17wJzJ33ISLaXA99SbfzgdFR3yzxMErJg==}
 
   fast-deep-equal@3.1.3:
     resolution: {integrity: sha512-f3qQ9oQy9j2AhBe/H9VC91wLmKBCCU/gDOnKNAYG5hswO7BLKj09Hc5HYNz9cGI++xlpDCIgDaitVs03ATR84Q==}
@@ -1912,13 +1912,13 @@ snapshots:
 
   '@eslint/js@8.57.1': {}
 
-  '@ezuikit/player-ezopen@9.3.1-beta.3':
+  '@ezuikit/player-ezopen@9.4.0-beta.1':
     dependencies:
       '@ezuikit/player-plugin-record': 9.3.1
       '@ezuikit/utils-i18n': 2.0.1
       '@ezuikit/utils-logger': 2.1.0
       '@ezuikit/utils-service': 2.0.0
-      '@ezuikit/utils-tools': 2.0.13
+      '@ezuikit/utils-tools': 2.0.14
       dayjs: 1.11.23
       deepmerge: 4.3.1
       eventemitter3: 5.0.4
@@ -1927,7 +1927,7 @@ snapshots:
 
   '@ezuikit/player-plugin-record@9.3.1':
     dependencies:
-      '@ezuikit/utils-tools': 2.0.13
+      '@ezuikit/utils-tools': 2.0.14
 
   '@ezuikit/utils-collect@0.1.1': {}
 
@@ -1939,9 +1939,9 @@ snapshots:
 
   '@ezuikit/utils-service@2.0.0':
     dependencies:
-      '@ezuikit/utils-tools': 2.0.13
+      '@ezuikit/utils-tools': 2.0.14
 
-  '@ezuikit/utils-tools@2.0.13': {}
+  '@ezuikit/utils-tools@2.0.14': {}
 
   '@humanwhocodes/config-array@0.13.0':
     dependencies:
@@ -2854,13 +2854,13 @@ snapshots:
 
   eventemitter3@5.0.4: {}
 
-  ezuikit-js@9.0.28:
+  ezuikit-js@9.0.29:
     dependencies:
-      '@ezuikit/player-ezopen': 9.3.1-beta.3
+      '@ezuikit/player-ezopen': 9.4.0-beta.1
       '@ezuikit/utils-collect': 0.1.1
       '@ezuikit/utils-i18n': 2.0.1
       '@ezuikit/utils-logger': 2.1.0
-      '@ezuikit/utils-tools': 2.0.13
+      '@ezuikit/utils-tools': 2.0.14
       '@skax/delegate': 4.0.2
       abortcontroller-polyfill: 1.7.8
       debounce-promise: 3.1.2

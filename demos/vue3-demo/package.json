@@ -9,7 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "ezuikit-js": "9.0.28",
+    "ezuikit-js": "9.0.29",
     "vue": "3.4.37"
   },
   "devDependencies": {
