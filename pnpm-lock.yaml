@@ -21,8 +21,8 @@ importers:
         specifier: 2.1.0
         version: 2.1.0
       '@ezuikit/utils-tools':
-        specifier: 2.0.14
-        version: 2.0.14
+        specifier: 2.0.15
+        version: 2.0.15
       '@skax/delegate':
         specifier: 4.0.2
         version: 4.0.2
@@ -62,8 +62,8 @@ packages:
   '@ezuikit/utils-service@2.0.0':
     resolution: {integrity: sha512-CBCPMw3uwd/vCh/YS+fZPMJrmg0LmCPO5bVkAon6VxjJJxwpVNcVb15sNbZyGR52JYt3wq7UEhnqHMprHnCSEA==}
 
-  '@ezuikit/utils-tools@2.0.14':
-    resolution: {integrity: sha512-oyYXA5PtdLuSyttquLPdCVoD6LfYdkomeF24s4ZHiOdQ1er3JkGXADDsG6ti7G8LUGoofoXJoPSTK3/3NQqwDA==}
+  '@ezuikit/utils-tools@2.0.15':
+    resolution: {integrity: sha512-2s8ZrQ6zOVmFKGm8OOIbQmt7jH68D2SMJq5O2RmgOOi1Z13UWrfsmDdAS6Nf9hgyaxaZDfTyZO+nA6HX5BNwnw==}
 
   '@skax/delegate@4.0.2':
     resolution: {integrity: sha512-8imP+fGESjlbU4mFhZMEuR3/qmYVtqQjXXzZ/C/imbzKqyaMWYpEDqQXNf6yGHzWHUJhZwn5AWNm645U1GjQsQ==}
@@ -116,7 +116,7 @@ snapshots:
       '@ezuikit/utils-i18n': 2.0.1
       '@ezuikit/utils-logger': 2.1.0
       '@ezuikit/utils-service': 2.0.0
-      '@ezuikit/utils-tools': 2.0.14
+      '@ezuikit/utils-tools': 2.0.15
       dayjs: 1.11.23
       deepmerge: 4.3.1
       eventemitter3: 5.0.4
@@ -125,7 +125,7 @@ snapshots:
 
   '@ezuikit/player-plugin-record@9.3.1':
     dependencies:
-      '@ezuikit/utils-tools': 2.0.14
+      '@ezuikit/utils-tools': 2.0.15
 
   '@ezuikit/utils-collect@0.1.1': {}
 
@@ -137,9 +137,9 @@ snapshots:
 
   '@ezuikit/utils-service@2.0.0':
     dependencies:
-      '@ezuikit/utils-tools': 2.0.14
+      '@ezuikit/utils-tools': 2.0.15
 
-  '@ezuikit/utils-tools@2.0.14': {}
+  '@ezuikit/utils-tools@2.0.15': {}
 
   '@skax/delegate@4.0.2': {}
 
